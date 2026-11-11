@@ -1,0 +1,14 @@
+<div class='download-install'>
+  <article class='install-panel glass-panel'>
+    <h3>{{install.macos.heading}}</h3>
+    <p class='install-req'>{{install.macos.requirements}}</p>
+    <ol>
+      {{#each install.macos.steps}}
+        <li>{{this}}</li>
+      {{/each}}
+    </ol>
+    {{#if install.macos.noteHtml}}
+      <div class='install-note'>{{{install.macos.noteHtml}}}</div>
+    {{/if}}
+  </article>
+</div>

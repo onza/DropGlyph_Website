@@ -1,0 +1,100 @@
+seo:
+  home:
+    title: DropGlyph — Macでフォントを変換
+    description: DropGlyphはフォントをローカルでWOFF2・OTF・TTFに変換し、Type 1やスーツケース、古典的なMac形式も救済します。ローカル・プライベート・Mac App Store。
+    keywords: >-
+      DropGlyph, フォント変換, Webフォント, WOFF2, WOFF, Type 1, OTF, TTF, dfont, suitcase, LWFN, macOS, Apple Silicon, Mac App
+      Store
+  legalNotice:
+    title: 特定商取引法に基づく表記 · DropGlyph
+    description: DropGlyphウェブサイトの法的情報。
+    keywords: DropGlyph, 法的表記
+  privacy:
+    title: プライバシーポリシー · DropGlyph
+    description: DropGlyphウェブサイトのプライバシーポリシー。
+    keywords: DropGlyph, プライバシー, GDPR
+strings:
+  skipToContent: コンテンツへスキップ
+  mainNavigation: メインナビゲーション
+  language: 言語
+  download: アプリを入手
+  demoDropzone: フォントをここにドロップ
+  demoFormats: OTF, TTF, Type 1, LWFN, dfont, TTC
+  waiting: 待機中
+  cancel: キャンセル
+  settingsHeading: 設定
+  getIt: 入手する。
+  downloadIntro: Mac App Storeでの買い切り。サブスクなし。クラウドなし。アカウントなし。
+  appStoreCta: Mac App Storeで見る
+  appStoreSoon: 近日Mac App Storeに登場
+  downloadMacArch: Apple Silicon · macOS 15+
+  allRightsReserved: 全著作権所有。
+  opensInNewTab: （新しいタブで開きます）
+  ogImageAlt: DropGlyph — macOS向けローカルフォント変換
+  legalAria: 法的情報
+  legalNotice: 法的表記
+  privacyPolicy: プライバシー
+install:
+  macos:
+    heading: Mac App Store
+    requirements: macOS 15 Sequoia以降、Apple Silicon（M1以降）
+    steps:
+      - Mac App StoreでDropGlyphを開く。
+      - 一度購入し、「購入済み」からインストール。
+      - アプリケーションから起動し、フォントをドロップ。
+demo:
+  queued: 待機中
+  converting: '%s を変換中…'
+  formatLabel: 出力形式
+  chipWebfonts: Webfonts
+  chipOtf: OTF
+  chipTtf: TTF
+  rows:
+    - filename: CutiveMono-Regular.otf
+      result: 4 files
+      detail: 'fsType: インストール可'
+      previewName: Cutive Mono Regular
+      previewGlyphs: 452 グリフ
+      previewFace: cutive
+    - filename: BricolageGrotesque-Regular.ttf
+      result: 4 files
+      detail: 'fsType: インストール可'
+      previewName: Bricolage Grotesque
+      previewGlyphs: 1,142 グリフ
+      previewFace: bricolage
+    - filename: IBMPlexMono-Regular.otf
+      result: 4 files
+      detail: 'fsType: インストール可'
+      previewName: IBM Plex Mono
+      previewGlyphs: 875 グリフ
+      previewFace: plex
+  settings:
+    title: 設定
+    back: 戻る
+    webfonts: Webフォントを作成
+    alwaysOn: 常にオン
+    css: CSS (@font-face)
+    copyOriginal: オリジナルをコピー
+    emitOtf: OTFを書き出す
+    emitTtf: TTFを書き出す
+    desktop: デスクトップ
+    hints: ヒント
+  preview:
+    label: プレビュー
+    clear: クリア
+    reset: リセット
+    empty: OTF/TTFの完了ジョブを待っています — またはジョブをクリック。
+    specimen: いろはにほへとちりぬるをわかよたれそつねならむ
+    size: 22 pt
+    glyphsTotal: '合計 %s グリフ'
+    glyphClose: 閉じる
+  jobs:
+    label: Jobs
+    empty: ファイルはまだありません。
+    clearFinished: 完了を削除
+    reveal: Finderで表示
+  folder:
+    label: 標準フォルダ
+    name: Fonts Output
+    path: /Users/alex/Fonts Output
+    choose: フォルダを選択…

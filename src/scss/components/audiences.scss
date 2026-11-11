@@ -1,0 +1,52 @@
+//
+// @Author: Martin Farkas
+// @Email:  info@websites-graphix.com
+//
+
+.audience-section {
+  h2 {
+    width: 100%;
+    margin-bottom: 2.5rem;
+    text-align: center;
+  }
+}
+
+.audience-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  @media (min-width: 840px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem 2.5rem;
+  }
+}
+
+.audience-tile {
+  min-width: 0;
+
+  .audience-label {
+    margin: 0 0 0.75rem;
+    font-family: var(--mono);
+    font-size: var(--size-caption);
+    letter-spacing: 0.04em;
+    color: var(--dim);
+  }
+
+  h3 {
+    margin: 0 0 0.75rem;
+    font-size: var(--size-h3);
+    letter-spacing: var(--tracking);
+    line-height: 1.2;
+  }
+
+  p {
+    margin: 0;
+    font-size: var(--size-body);
+    line-height: 1.6;
+    color: var(--muted);
+  }
+}

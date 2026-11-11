@@ -1,0 +1,96 @@
+//
+// @Author: Martin Farkas
+// @Email:  info@websites-graphix.com
+//
+
+.hero {
+  .hero-stage {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    @media (min-width: 960px) {
+      grid-template-columns: minmax(0, 1fr) 480px;
+      column-gap: clamp(2rem, 4vw, 3.5rem);
+    }
+  }
+  .hero-copy {
+    container-type: inline-size;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    @media (min-width: 960px) {
+      align-items: flex-start;
+      text-align: left;
+    }
+  }
+  .hero-tag {
+    margin-bottom: 0.75rem;
+    font-size: var(--size-label);
+    letter-spacing: 0.02em;
+    line-height: 1.45;
+    max-width: 100%;
+    text-transform: none;
+
+    /* Keep the format list on one line where the column is wide enough */
+    @media (min-width: 640px) {
+      font-size: min(var(--size-label), calc(100cqi / 40));
+      white-space: nowrap;
+    }
+  }
+  h1 {
+    width: 100%;
+    font-size: var(--size-hero);
+    line-height: 0.95;
+    margin: 0;
+    em {
+      font-style: normal;
+      color: var(--accent);
+    }
+  }
+  .hero-rest {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    justify-content: flex-start;
+    min-width: 0;
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .hero-sub {
+    font-size: var(--size-body-lg);
+    line-height: 1.6;
+    max-width: 40rem;
+    margin-bottom: 0;
+  }
+  .hero-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.875rem;
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+
+    @media (min-width: 960px) {
+      margin-inline: 0;
+    }
+  }
+  .hero-demo {
+    justify-self: center;
+    margin-top: 2.5rem;
+    min-width: 0;
+    max-width: 100%;
+    &.app-window {
+      width: min(480px, 100%);
+      overflow: hidden;
+    }
+    @media (min-width: 960px) {
+      justify-self: end;
+      margin-top: 0;
+      &.app-window {
+        width: 480px;
+      }
+    }
+  }
+}

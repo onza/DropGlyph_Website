@@ -1,0 +1,102 @@
+seo:
+  home:
+    title: DropGlyph — Converti font su Mac
+    description: >-
+      DropGlyph converte i font in locale in WOFF2, OTF o TTF — e recupera Type 1, suitcase e formati Mac classici.
+      Locale, privato, Mac App Store.
+    keywords: >-
+      DropGlyph, convertitore font, webfont, WOFF2, WOFF, Type 1, OTF, TTF, dfont, suitcase, LWFN, macOS, Apple Silicon,
+      Mac App Store
+  legalNotice:
+    title: Note legali · DropGlyph
+    description: Note legali del sito DropGlyph.
+    keywords: DropGlyph, note legali
+  privacy:
+    title: Informativa sulla privacy · DropGlyph
+    description: Informativa sulla privacy del sito DropGlyph.
+    keywords: DropGlyph, privacy, GDPR
+strings:
+  skipToContent: Vai al contenuto
+  mainNavigation: Navigazione principale
+  language: Lingua
+  download: Prendi l’app
+  demoDropzone: Trascina i font qui
+  demoFormats: OTF, TTF, Type 1, LWFN, dfont, TTC
+  waiting: in attesa
+  cancel: Annulla
+  settingsHeading: Impostazioni
+  getIt: Prendila.
+  downloadIntro: Acquisto una tantum sul Mac App Store. Nessun abbonamento. Nessun cloud. Nessun account.
+  appStoreCta: Vedi sul Mac App Store
+  appStoreSoon: Presto sul Mac App Store
+  downloadMacArch: Apple Silicon · macOS 15+
+  allRightsReserved: Tutti i diritti riservati.
+  opensInNewTab: (si apre in una nuova scheda)
+  ogImageAlt: DropGlyph — conversione font in locale per macOS
+  legalAria: Legale
+  legalNotice: Note legali
+  privacyPolicy: Privacy
+install:
+  macos:
+    heading: Mac App Store
+    requirements: macOS 15 Sequoia o successivo, Apple Silicon (M1 o più recente)
+    steps:
+      - Apri DropGlyph nel Mac App Store.
+      - Acquista una volta e installa da Acquistati.
+      - Avvia DropGlyph da Applicazioni e trascina i font.
+demo:
+  queued: in attesa
+  converting: Conversione di %s…
+  formatLabel: Formato di output
+  chipWebfonts: Webfont
+  chipOtf: OTF
+  chipTtf: TTF
+  rows:
+    - filename: CutiveMono-Regular.otf
+      result: 4 files
+      detail: 'fsType: Installabile'
+      previewName: Cutive Mono Regular
+      previewGlyphs: 452 glifi
+      previewFace: cutive
+    - filename: BricolageGrotesque-Regular.ttf
+      result: 4 files
+      detail: 'fsType: Installabile'
+      previewName: Bricolage Grotesque
+      previewGlyphs: 1,142 glifi
+      previewFace: bricolage
+    - filename: IBMPlexMono-Regular.otf
+      result: 4 files
+      detail: 'fsType: Installabile'
+      previewName: IBM Plex Mono
+      previewGlyphs: 875 glifi
+      previewFace: plex
+  settings:
+    title: Impostazioni
+    back: Indietro
+    webfonts: Crea webfont
+    alwaysOn: sempre attivo
+    css: CSS (@font-face)
+    copyOriginal: Copia originale
+    emitOtf: Scrivi OTF
+    emitTtf: Scrivi TTF
+    desktop: Desktop
+    hints: Note
+  preview:
+    label: Anteprima
+    clear: Svuota
+    reset: Reimposta
+    empty: In attesa del primo job OTF/TTF completato — o clicca un job.
+    specimen: Pranzo d'acqua fa volti sghembi.
+    size: 22 pt
+    glyphsTotal: '%s glifi in totale'
+    glyphClose: Chiudi
+  jobs:
+    label: Jobs
+    empty: Nessun file ancora.
+    clearFinished: Rimuovi completati
+    reveal: Mostra nel Finder
+  folder:
+    label: Cartella predefinita
+    name: Fonts Output
+    path: /Users/alex/Fonts Output
+    choose: Scegli cartella…

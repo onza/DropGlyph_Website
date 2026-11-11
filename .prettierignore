@@ -1,0 +1,10 @@
+dist
+node_modules
+package-lock.json
+.11ty-vite
+.vscode
+.venv-fonts
+# Prettier has no Handlebars-partial parser ({{> ...}}).
+src/_includes/pages
+src/_includes/download-buttons.hbs
+src/_includes/download-install.hbs

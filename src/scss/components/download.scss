@@ -1,0 +1,84 @@
+//
+// @Author: Martin Farkas
+// @Email:  info@websites-graphix.com
+//
+
+.download-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.25rem;
+  justify-content: flex-start;
+  align-items: flex-start;
+
+  &--large {
+    gap: 1.25rem 1.5rem;
+    margin-top: 0.5rem;
+  }
+}
+
+.download-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-width: min(100%, 14rem);
+}
+
+.download-arch {
+  font-family: var(--mono);
+  font-size: var(--size-label);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.download-cli-hint {
+  margin: 0;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: var(--size-caption);
+  letter-spacing: 0.02em;
+  color: var(--muted);
+
+  .download-cli-hint__prefix {
+    margin-right: 0.35em;
+  }
+
+  a {
+    display: inline;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    transition: opacity 0.15s;
+
+    &:hover {
+      color: var(--text);
+      opacity: 0.85;
+      background: none;
+      border: none;
+    }
+  }
+}
+
+.download {
+  text-align: center;
+  h2 {
+    width: 100%;
+    margin-bottom: 0.75rem;
+  }
+  > p {
+    max-width: 800px;
+    margin-inline: auto;
+    font-size: var(--size-body-lg);
+    margin-bottom: 2rem;
+  }
+  .download-actions {
+    justify-content: center;
+  }
+  .download-action {
+    align-items: center;
+  }
+}

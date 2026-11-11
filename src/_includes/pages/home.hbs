@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="{{htmlLang}}">
+  <head>
+{{> head}}
+  </head>
+  <body>
+{{> header}}
+    <main id="main">
+      <section class="section hero">
+        <div class="hero-stage">
+          <div class="hero-copy">
+            <p class="hero-tag">{{home.heroTag}}</p>
+            <h1>
+              {{{home.heroTitleHtml}}}
+            </h1>
+            <div class="hero-rest">
+              <div class="hero-sub">
+                {{{home.heroSubHtml}}}
+              </div>
+              <div class="hero-cta">
+                {{> download-buttons}}
+              </div>
+            </div>
+          </div>
+          <div
+            class="hero-demo app-window is-intro"
+            aria-hidden="true"
+            data-queued="{{demo.queued}}"
+            data-demo-converting="{{demo.converting}}"
+            data-demo-glyphs-total="{{demo.preview.glyphsTotal}}"
+          >
+            <div class="app-window__clip">
+            <div class="demo-drag-stage" data-demo-drag-stage>
+              <div class="demo-pointer" hidden></div>
+              <div class="demo-drag-files" hidden data-demo-drag-files></div>
+            </div>
+            <div class="app-titlebar">
+              <div class="app-traffic" aria-hidden="true">
+                <span class="app-traffic__btn app-traffic__btn--close"></span>
+                <span class="app-traffic__btn app-traffic__btn--minimize"></span>
+                <span class="app-traffic__btn app-traffic__btn--zoom"></span>
+              </div>
+              <span class="app-titlebar__title">DropGlyph</span>
+              <div class="app-titlebar__drag" aria-hidden="true"></div>
+            </div>
+            <div class="app-window__body">
+              <div class="app-glyph-browser" data-demo-glyph-browser hidden>
+                <div class="app-glyph-browser__toolbar">
+                  <div class="app-glyph-browser__meta">
+                    <span class="app-glyph-browser__name" data-demo-glyph-name></span>
+                    <span class="app-glyph-browser__total" data-demo-glyph-total></span>
+                  </div>
+                  <span class="app-btn app-btn--small" data-demo-glyph-close>{{demo.preview.glyphClose}}</span>
+                </div>
+                <div class="app-glyph-browser__grid" data-demo-glyph-grid></div>
+              </div>
+              <div class="app-main">
+                <div class="app-toolbar">
+                  <span class="app-toolbar__spacer"></span>
+                  <span class="app-link" data-demo-open-settings>{{t.settingsHeading}}</span>
+                </div>
+
+                <div class="app-format-bar">
+                  <span class="app-format-bar__label">{{demo.formatLabel}}</span>
+                  <div class="app-format-toggles">
+                    <label class="app-switch is-on" data-demo-chip="webfonts">
+                      <span class="app-switch__track"><span class="app-switch__thumb"></span></span>
+                      <span class="app-switch__text">{{demo.chipWebfonts}}</span>
+                    </label>
+                    <label class="app-switch" data-demo-chip="otf">
+                      <span class="app-switch__track"><span class="app-switch__thumb"></span></span>
+                      <span class="app-switch__text">{{demo.chipOtf}}</span>
+                    </label>
+                    <label class="app-switch" data-demo-chip="ttf">
+                      <span class="app-switch__track"><span class="app-switch__thumb"></span></span>
+                      <span class="app-switch__text">{{demo.chipTtf}}</span>
+                    </label>
+                  </div>
+                </div>
+
+                <section class="app-dragzone">
+                  <p class="dragzone-status" hidden></p>
+                  <span class="app-dragzone__icon" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10"/><path d="m8 9 4 4 4-4"/><path d="M4 17h16"/><path d="M6 21h12"/></svg>
+                  </span>
+                  <h2>{{t.demoDropzone}}</h2>
+                  <strong>{{t.demoFormats}}</strong>
+                </section>
+
+                <section class="app-preview is-empty" data-demo-preview>
+                  <div class="app-preview__head">
+                    <span class="app-preview__label">{{demo.preview.label}}</span>
+                    <span class="app-btn app-btn--small" data-demo-preview-clear hidden>{{demo.preview.clear}}</span>
+                  </div>
+                  <p class="app-preview__empty" data-demo-preview-placeholder>{{demo.preview.empty}}</p>
+                  <div class="app-preview__body" data-demo-preview-body hidden>
+                    <div class="app-preview__meta">
+                      <span class="app-preview__name" data-demo-preview-name></span>
+                      <span class="app-preview__glyphs" data-demo-preview-glyphs></span>
+                    </div>
+                    <div class="app-preview__controls">
+                      <span class="app-preview__field" data-demo-preview-field>{{demo.preview.specimen}}</span>
+                      <span class="app-btn app-btn--small">{{demo.preview.reset}}</span>
+                      <span class="app-preview__sizebox">
+                        <span class="app-preview__sizeval">22</span>
+                        <span class="app-preview__sizeunit">pt</span>
+                      </span>
+                    </div>
+                    <div class="app-preview__specimen" data-demo-preview-specimen data-face="cutive">{{demo.preview.specimen}}</div>
+                  </div>
+                </section>
+
+                <section class="app-jobs">
+                  <div class="app-jobs__head">
+                    <span class="app-jobs__label">{{demo.jobs.label}}</span>
+                    <span class="app-btn app-btn--small" data-demo-clear-jobs hidden>{{demo.jobs.clearFinished}}</span>
+                  </div>
+                  <p class="app-jobs__empty" data-demo-jobs-empty>{{demo.jobs.empty}}</p>
+                  <div class="app-jobs__list" data-demo-jobs-list hidden>
+                    {{#each demo.rows}}
+                    <div
+                      class="demo-row queued"
+                      data-demo-row
+                      data-filename="{{filename}}"
+                      data-preview-name="{{previewName}}"
+                      data-preview-glyphs="{{previewGlyphs}}"
+                      data-preview-face="{{previewFace}}"
+                    >
+                      <span class="demo-row__icon" aria-hidden="true">
+                        <span class="demo-row__spinner"></span>
+                        <span class="demo-row__check">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                        </span>
+                      </span>
+                      <div class="demo-row__body">
+                        <span class="demo-row__name">{{filename}}</span>
+                        <span class="demo-to" data-result="{{result}}">{{../t.waiting}}</span>
+                        <span class="demo-row__detail">{{detail}}</span>
+                      </div>
+                      <span class="app-btn app-btn--small demo-row__reveal" hidden>{{../demo.jobs.reveal}}</span>
+                    </div>
+                    {{/each}}
+                  </div>
+                </section>
+
+                <footer class="app-folderbar">
+                  <span class="app-folderbar__icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/></svg>
+                  </span>
+                  <div class="app-folderbar__text">
+                    <span class="app-folderbar__label">{{demo.folder.label}}</span>
+                    <span class="app-folderbar__name">{{demo.folder.name}}</span>
+                  </div>
+                  <span class="app-btn app-btn--small">{{demo.folder.choose}}</span>
+                </footer>
+              </div>
+
+              <div class="app-settings">
+                <div class="app-settings__toolbar">
+                  <span class="app-link app-settings-back" data-demo-close-settings>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                    {{demo.settings.back}}
+                  </span>
+                  <span class="app-settings__title">{{demo.settings.title}}</span>
+                  <span class="app-settings__toolbar-spacer"></span>
+                </div>
+                <div class="settings-content">
+                  <p class="settings-section-label">{{demo.folder.label}}</p>
+                  <div class="settings-group">
+                    <div class="setting-row setting-row--path">
+                      <span class="setting-path">{{demo.folder.path}}</span>
+                      <span class="app-btn app-btn--small">{{demo.folder.choose}}</span>
+                    </div>
+                  </div>
+
+                  <p class="settings-section-label">{{demo.chipWebfonts}}</p>
+                  <div class="settings-group">
+                    <div class="setting-row">
+                      <span class="setting-label">{{demo.settings.webfonts}}</span>
+                      <span class="demo-toggle is-on" data-demo-control="toggle" data-demo-toggle="webfonts"><span class="demo-toggle__track"></span></span>
+                    </div>
+                    <div class="setting-row">
+                      <span class="setting-label">WOFF2</span>
+                      <span class="setting-static">{{demo.settings.alwaysOn}}</span>
+                    </div>
+                    <div class="setting-row">
+                      <span class="setting-label">WOFF</span>
+                      <span class="demo-toggle is-on" data-demo-control="toggle" data-demo-toggle="woff"><span class="demo-toggle__track"></span></span>
+                    </div>
+                    <div class="setting-row">
+                      <span class="setting-label">{{demo.settings.css}}</span>
+                      <span class="demo-toggle is-on" data-demo-control="toggle" data-demo-toggle="css"><span class="demo-toggle__track"></span></span>
+                    </div>
+                    <div class="setting-row">
+                      <span class="setting-label">{{demo.settings.copyOriginal}}</span>
+                      <span class="demo-toggle is-on" data-demo-control="toggle" data-demo-toggle="copy-original"><span class="demo-toggle__track"></span></span>
+                    </div>
+                  </div>
+
+                  <p class="settings-section-label">{{demo.settings.desktop}}</p>
+                  <div class="settings-group">
+                    <div class="setting-row">
+                      <span class="setting-label">{{demo.settings.emitOtf}}</span>
+                      <span class="demo-toggle" data-demo-control="toggle" data-demo-toggle="emit-otf"><span class="demo-toggle__track"></span></span>
+                    </div>
+                    <div class="setting-row">
+                      <span class="setting-label">{{demo.settings.emitTtf}}</span>
+                      <span class="demo-toggle" data-demo-control="toggle" data-demo-toggle="emit-ttf"><span class="demo-toggle__track"></span></span>
+                    </div>
+                  </div>
+
+                  <div class="settings-group settings-group--disclosure">
+                    <div class="setting-row">
+                      <span class="setting-label">{{demo.settings.hints}}</span>
+                      <span class="settings-chevron" aria-hidden="true">›</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section pitch">
+        <div class="pitch-copy">
+          {{{home.pitchHtml}}}
+        </div>
+      </section>
+      {{#if home.audiences.length}}
+      <section class="section audience-section">
+        <h2>{{home.audiencesHeading}}</h2>
+        <ul class="audience-list">
+          {{#each home.audiences}}
+          <li class="audience-tile">
+            <p class="audience-label">{{label}}</p>
+            <h3>{{title}}</h3>
+            <p>{{body}}</p>
+          </li>
+          {{/each}}
+        </ul>
+      </section>
+      {{/if}}
+      <section class="section list-section">
+        <h2>{{home.whyHeading}}</h2>
+        <div class="tile-grid">
+          <ul class="feature-list">
+            {{#each home.features}}
+            <li class="feature-tile glass-panel">
+              <span class="li-num" aria-hidden="true">{{num}}</span>
+              <div>
+                <h3>{{title}}</h3>
+                {{#if html}}
+                <p>{{{body}}}</p>
+                {{else}}
+                <p>{{body}}</p>
+                {{/if}}
+              </div>
+            </li>
+            {{/each}}
+          </ul>
+        </div>
+      </section>
+      <section id="download" class="section download">
+        <h2>{{t.getIt}}</h2>
+        <p>{{t.downloadIntro}}</p>
+        {{> download-buttons large=true}}
+      </section>
+    </main>
+{{> footer}}
+{{> scripts}}
+  </body>
+</html>
