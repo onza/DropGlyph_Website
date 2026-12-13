@@ -1,4 +1,40 @@
-# Proteção de dados
+# Política de privacidade
+
+Última atualização: 2026-11-12
+
+## DropGlyph (app para macOS)
+
+O DropGlyph é um app nativo para macOS. A conversão de fontes ocorre apenas no seu Mac.
+
+### O que processamos
+
+O DropGlyph processa os dados a seguir **apenas no seu Mac**. Não coletamos comportamento de uso, telemetria nem dados pessoais do app — e não enviamos nada a nós nem a terceiros.
+
+- Arquivos de fonte que você abre ou solta no app
+- A pasta de saída que você escolhe (via marcador com escopo de segurança do macOS)
+
+Esses arquivos e caminhos não saem do seu dispositivo. O DropGlyph não envia fontes, prévias nem resultados de conversão.
+
+### Registro de erros local
+
+Conversões com falha podem ser gravadas em um registro local no Mac (Application Support). Nada desse registro é enviado a lugar nenhum. Você pode vê-lo ou apagá-lo em Sobre.
+
+### O que não coletamos
+
+- Sem conta dentro do app
+- Sem analytics, IDs de publicidade ou rastreamento
+- Sem relatórios de falha
+- Sem acesso à rede para conversão (App Sandbox; sem entitlement de rede)
+
+Compras e atualizações passam pela Mac App Store da Apple. Aplicam-se os termos de privacidade da Apple.
+
+### Contato
+
+E-mail: [info@websites-graphix.com](mailto:info@websites-graphix.com)
+
+<h2 class="legal-site-start">Site</h2>
+
+As seções a seguir aplicam-se quando você visita este site.
 
 ## 1\. Proteção de dados em resumo
 

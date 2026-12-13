@@ -1,4 +1,40 @@
-# Protection des données
+# Politique de confidentialité
+
+Dernière mise à jour : 2026-11-12
+
+## DropGlyph (app macOS)
+
+DropGlyph est une app macOS native. La conversion de polices s’effectue uniquement sur votre Mac.
+
+### Ce que nous traitons
+
+DropGlyph traite les données suivantes **uniquement sur votre Mac**. Nous ne collectons aucun comportement d’utilisation, aucune télémétrie ni aucune donnée personnelle de l’app — et nous n’envoyons rien à nous-mêmes ni à des tiers.
+
+- Les fichiers de polices que vous ouvrez ou déposez dans l’app
+- Le dossier de sortie que vous choisissez (via un signet à portée sécurisée de macOS)
+
+Ces fichiers et chemins ne quittent pas votre appareil. DropGlyph n’envoie pas de polices, d’aperçus ni de résultats de conversion.
+
+### Journal d’erreurs local
+
+Les conversions échouées peuvent être enregistrées dans un journal local sur votre Mac (Application Support). Rien de ce journal n’est envoyé ailleurs. Vous pouvez le consulter ou l’effacer dans À propos.
+
+### Ce que nous ne collectons pas
+
+- Aucun compte dans l’app
+- Pas d’analytique, d’identifiants publicitaires ni de suivi
+- Pas de rapports de plantage
+- Pas d’accès réseau pour la conversion (App Sandbox ; pas d’entitlement réseau)
+
+Les achats et mises à jour passent par le Mac App Store d’Apple. Les règles de confidentialité d’Apple s’appliquent à cela.
+
+### Contact
+
+E-mail : [info@websites-graphix.com](mailto:info@websites-graphix.com)
+
+<h2 class="legal-site-start">Site web</h2>
+
+Les sections suivantes s’appliquent lorsque vous visitez ce site.
 
 ## 1\. Protection des données en bref
 

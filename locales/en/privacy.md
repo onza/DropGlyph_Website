@@ -1,4 +1,40 @@
-# Data protection
+# Privacy Policy
+
+Last updated: 2026-11-12
+
+## DropGlyph (macOS app)
+
+DropGlyph is a native macOS app. Font conversion runs only on your Mac.
+
+### What we process
+
+DropGlyph processes the following **only on your Mac**. We do not collect usage behavior, telemetry, or personal app data — and we send nothing to ourselves or third parties.
+
+- Font files you open or drop into the app
+- The output folder you choose (via macOS security-scoped bookmark)
+
+These files and paths never leave your device. DropGlyph does not upload fonts, previews, or conversion results.
+
+### Local error log
+
+Failed conversions can be written to a local log on your Mac (Application Support). Nothing from that log is sent anywhere. You can view or clear it in About.
+
+### What we do not collect
+
+- No account inside the app
+- No analytics, advertising IDs, or tracking
+- No crash reports
+- No network access for conversion (App Sandbox; no network entitlement)
+
+Purchases and updates go through Apple’s Mac App Store. Apple’s privacy terms apply to that.
+
+### Contact
+
+E-mail: [info@websites-graphix.com](mailto:info@websites-graphix.com)
+
+<h2 class="legal-site-start">Website</h2>
+
+The following sections apply when you visit this website.
 
 ## 1\. Data protection at a glance
 

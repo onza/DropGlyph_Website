@@ -1,4 +1,40 @@
-# Protección de datos
+# Política de privacidad
+
+Última actualización: 2026-11-12
+
+## DropGlyph (app para macOS)
+
+DropGlyph es una app nativa para macOS. La conversión de tipografías se ejecuta solo en tu Mac.
+
+### Qué tratamos
+
+DropGlyph procesa los siguientes datos **solo en tu Mac**. No recopilamos comportamiento de uso, telemetría ni datos personales de la app — y no enviamos nada a nosotros ni a terceros.
+
+- Los archivos de tipografías que abres o sueltas en la app
+- La carpeta de salida que eliges (mediante un marcador de ámbito de seguridad de macOS)
+
+Estos archivos y rutas no salen de tu dispositivo. DropGlyph no sube tipografías, vistas previas ni resultados de conversión.
+
+### Registro de errores local
+
+Las conversiones fallidas pueden escribirse en un registro local en tu Mac (Application Support). Nada de ese registro se envía a ningún sitio. Puedes verlo o borrarlo en Acerca de.
+
+### Qué no recopilamos
+
+- Sin cuenta dentro de la app
+- Sin analítica, identificadores publicitarios ni seguimiento
+- Sin informes de fallos
+- Sin acceso de red para la conversión (App Sandbox; sin entitlement de red)
+
+Las compras y actualizaciones se realizan a través de la Mac App Store de Apple. Se aplican las condiciones de privacidad de Apple.
+
+### Contacto
+
+Correo electrónico: [info@websites-graphix.com](mailto:info@websites-graphix.com)
+
+<h2 class="legal-site-start">Sitio web</h2>
+
+Las secciones siguientes se aplican cuando visitas este sitio.
 
 ## 1\. Protección de datos en resumen
 
