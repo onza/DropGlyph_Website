@@ -128,14 +128,14 @@ demo:
     cssWeights: CSSウェイト 100–900
     customAxes: カスタム軸位置
     vfLeadFlex: "バリアブルフォント 'RobotoFlex-Variable.ttf' — どのスタティックスタイルを生成しますか？"
-    customAxesHint: "自由な軸値を追加のスタイルとして — 多くの場合は不要です。"
-    customAxesAdd: "スタイルを追加"
-    customAxesReset: "軸をリセット"
-    customAxesPreview: "プレビュー: カスタム軸位置"
-    customAxesCoord: "wght=550 wdth=85 opsz=36"
-    customAxesSummary: "wght 100–1000 · wdth 25–151 · opsz 8–144"
-    customAxesCount: "カスタム軸位置 (2)"
-    cutsExportCustom: "11スタイルを書き出します。"
+    customAxesHint: '自由な軸値を追加のスタイルとして — 多くの場合は不要です。'
+    customAxesAdd: 'スタイルを追加'
+    customAxesReset: '軸をリセット'
+    customAxesPreview: 'プレビュー: カスタム軸位置'
+    customAxesCoord: 'wght=550 wdth=85 opsz=36'
+    customAxesSummary: 'wght 100–1000 · wdth 25–151 · opsz 8–144'
+    customAxesCount: 'カスタム軸位置 (2)'
+    cutsExportCustom: '11スタイルを書き出します。'
     cutsExport: 9スタイルがエクスポートされます。
     vfWaiting: スタイルを選択…
     convert: 変換

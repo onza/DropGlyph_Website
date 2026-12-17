@@ -130,14 +130,14 @@ demo:
     cssWeights: Pesos CSS 100–900
     customAxes: Posiciones de ejes propias
     vfLeadFlex: "Fuente variable 'RobotoFlex-Variable.ttf' — ¿qué estilos estáticos generar?"
-    customAxesHint: "Valores de ejes libres como cortes extra — no hace falta en la mayoría de flujos."
-    customAxesAdd: "Añadir corte"
-    customAxesReset: "Restablecer ejes"
-    customAxesPreview: "Vista previa: posición de ejes propia"
-    customAxesCoord: "wght=550 wdth=85 opsz=36"
-    customAxesSummary: "wght 100–1000 · wdth 25–151 · opsz 8–144"
-    customAxesCount: "Posiciones de ejes propias (2)"
-    cutsExportCustom: "Se exportarán 11 cortes."
+    customAxesHint: 'Valores de ejes libres como cortes extra — no hace falta en la mayoría de flujos.'
+    customAxesAdd: 'Añadir corte'
+    customAxesReset: 'Restablecer ejes'
+    customAxesPreview: 'Vista previa: posición de ejes propia'
+    customAxesCoord: 'wght=550 wdth=85 opsz=36'
+    customAxesSummary: 'wght 100–1000 · wdth 25–151 · opsz 8–144'
+    customAxesCount: 'Posiciones de ejes propias (2)'
+    cutsExportCustom: 'Se exportarán 11 cortes.'
     cutsExport: Se exportarán 9 estilos.
     vfWaiting: Elige estilos…
     convert: Convertir

@@ -130,14 +130,14 @@ demo:
     cssWeights: CSS-Weights 100–900
     customAxes: Eigene Achsenlagen
     vfLeadFlex: "Variable Font 'RobotoFlex-Variable.ttf' — welche statischen Schnitte sollen erzeugt werden?"
-    customAxesHint: "Freie Achsenwerte als zusätzliche Schnitte — für die meisten Fälle nicht nötig."
-    customAxesAdd: "Schnitt hinzufügen"
-    customAxesReset: "Achsen zurücksetzen"
-    customAxesPreview: "Vorschau: eigene Achsenlage"
-    customAxesCoord: "wght=550 wdth=85 opsz=36"
-    customAxesSummary: "wght 100–1000 · wdth 25–151 · opsz 8–144"
-    customAxesCount: "Eigene Achsenlagen (2)"
-    cutsExportCustom: "11 Schnitte werden exportiert."
+    customAxesHint: 'Freie Achsenwerte als zusätzliche Schnitte — für die meisten Fälle nicht nötig.'
+    customAxesAdd: 'Schnitt hinzufügen'
+    customAxesReset: 'Achsen zurücksetzen'
+    customAxesPreview: 'Vorschau: eigene Achsenlage'
+    customAxesCoord: 'wght=550 wdth=85 opsz=36'
+    customAxesSummary: 'wght 100–1000 · wdth 25–151 · opsz 8–144'
+    customAxesCount: 'Eigene Achsenlagen (2)'
+    cutsExportCustom: '11 Schnitte werden exportiert.'
     cutsExport: 9 Schnitte werden exportiert.
     vfWaiting: Wähle Schnitte…
     convert: Konvertieren

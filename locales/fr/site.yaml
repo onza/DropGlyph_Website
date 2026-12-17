@@ -130,14 +130,14 @@ demo:
     cssWeights: Graisses CSS 100–900
     customAxes: Positions d’axes personnalisées
     vfLeadFlex: "Police variable 'RobotoFlex-Variable.ttf' — quels styles statiques générer ?"
-    customAxesHint: "Valeurs d’axes libres comme coupes supplémentaires — inutile dans la plupart des cas."
-    customAxesAdd: "Ajouter une coupe"
-    customAxesReset: "Réinitialiser les axes"
-    customAxesPreview: "Aperçu : position d’axes personnalisée"
-    customAxesCoord: "wght=550 wdth=85 opsz=36"
-    customAxesSummary: "wght 100–1000 · wdth 25–151 · opsz 8–144"
-    customAxesCount: "Positions d’axes personnalisées (2)"
-    cutsExportCustom: "11 coupes seront exportées."
+    customAxesHint: 'Valeurs d’axes libres comme coupes supplémentaires — inutile dans la plupart des cas.'
+    customAxesAdd: 'Ajouter une coupe'
+    customAxesReset: 'Réinitialiser les axes'
+    customAxesPreview: 'Aperçu : position d’axes personnalisée'
+    customAxesCoord: 'wght=550 wdth=85 opsz=36'
+    customAxesSummary: 'wght 100–1000 · wdth 25–151 · opsz 8–144'
+    customAxesCount: 'Positions d’axes personnalisées (2)'
+    cutsExportCustom: '11 coupes seront exportées.'
     cutsExport: 9 styles seront exportés.
     vfWaiting: Choisissez les styles…
     convert: Convertir

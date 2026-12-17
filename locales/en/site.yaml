@@ -130,14 +130,14 @@ demo:
     cssWeights: CSS weights 100–900
     customAxes: Custom axis positions
     vfLeadFlex: "Variable font 'RobotoFlex-Variable.ttf' — which static styles should be generated?"
-    customAxesHint: "Free axis values as extra cuts — not needed for most workflows."
-    customAxesAdd: "Add cut"
-    customAxesReset: "Reset axes"
-    customAxesPreview: "Preview: custom axis position"
-    customAxesCoord: "wght=550 wdth=85 opsz=36"
-    customAxesSummary: "wght 100–1000 · wdth 25–151 · opsz 8–144"
-    customAxesCount: "Custom axis positions (2)"
-    cutsExportCustom: "11 cuts will be exported."
+    customAxesHint: 'Free axis values as extra cuts — not needed for most workflows.'
+    customAxesAdd: 'Add cut'
+    customAxesReset: 'Reset axes'
+    customAxesPreview: 'Preview: custom axis position'
+    customAxesCoord: 'wght=550 wdth=85 opsz=36'
+    customAxesSummary: 'wght 100–1000 · wdth 25–151 · opsz 8–144'
+    customAxesCount: 'Custom axis positions (2)'
+    cutsExportCustom: '11 cuts will be exported.'
     cutsExport: 9 styles will be exported.
     vfWaiting: Choose styles…
     convert: Convert

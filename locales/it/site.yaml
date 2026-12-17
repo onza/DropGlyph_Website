@@ -130,14 +130,14 @@ demo:
     cssWeights: Pesi CSS 100–900
     customAxes: Posizioni assi personalizzate
     vfLeadFlex: "Font variabile 'RobotoFlex-Variable.ttf' — quali stili statici generare?"
-    customAxesHint: "Valori asse liberi come tagli extra — non servono nella maggior parte dei flussi."
-    customAxesAdd: "Aggiungi taglio"
-    customAxesReset: "Reimposta assi"
-    customAxesPreview: "Anteprima: posizione assi personalizzata"
-    customAxesCoord: "wght=550 wdth=85 opsz=36"
-    customAxesSummary: "wght 100–1000 · wdth 25–151 · opsz 8–144"
-    customAxesCount: "Posizioni assi personalizzate (2)"
-    cutsExportCustom: "Verranno esportati 11 tagli."
+    customAxesHint: 'Valori asse liberi come tagli extra — non servono nella maggior parte dei flussi.'
+    customAxesAdd: 'Aggiungi taglio'
+    customAxesReset: 'Reimposta assi'
+    customAxesPreview: 'Anteprima: posizione assi personalizzata'
+    customAxesCoord: 'wght=550 wdth=85 opsz=36'
+    customAxesSummary: 'wght 100–1000 · wdth 25–151 · opsz 8–144'
+    customAxesCount: 'Posizioni assi personalizzate (2)'
+    cutsExportCustom: 'Verranno esportati 11 tagli.'
     cutsExport: Verranno esportati 9 stili.
     vfWaiting: Scegli gli stili…
     convert: Converti
