@@ -6,5 +6,7 @@ package-lock.json
 .venv-fonts
 # Prettier has no Handlebars-partial parser ({{> ...}}).
 src/_includes/pages
+src/_includes/how.hbs
+src/_includes/how
 src/_includes/download-buttons.hbs
 src/_includes/download-install.hbs
