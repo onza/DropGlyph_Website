@@ -4,6 +4,7 @@
 //
 
 @use 'abstracts/root';
+@use 'base/demo-fonts';
 @use 'base/general';
 @use 'base/typography';
 @use 'base/modifiers';
@@ -14,6 +15,9 @@
 @use 'components/pitch';
 @use 'components/audiences';
 @use 'components/features';
+@use 'components/demo';
+@use 'components/how';
+@use 'components/how-app';
 @use 'components/download';
 @use 'components/footer';
 @use 'components/legal';

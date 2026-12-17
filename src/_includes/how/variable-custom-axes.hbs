@@ -1,0 +1,99 @@
+<div class='app-window how-app how-app--scene' aria-hidden='true'>
+  <div class='app-window__clip'>
+    {{> how/titlebar}}
+    <div class='app-window__body'>
+      <div class='how-scene-backdrop' aria-hidden='true'>
+        <div class='app-main'>
+          <div class='app-toolbar'>
+            <span class='app-toolbar__spacer'></span>
+            <span class='app-link'>{{t.settingsHeading}}</span>
+          </div>
+          <section class='app-jobs'>
+            <div class='demo-row active'>
+              <span class='demo-row__icon' aria-hidden='true'><span class='demo-row__spinner'></span></span>
+              <div class='demo-row__body'>
+                <span class='demo-row__name'>RobotoFlex-Variable.ttf</span>
+                <span class='demo-to'>{{demo.how.vfWaiting}}</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class='how-vf-overlay'>
+        <div class='how-vf-modal how-vf-modal--axes'>
+          <h3>{{demo.how.vfTitle}}</h3>
+          <p class='how-vf-modal__lead'>{{demo.how.vfLeadFlex}}</p>
+          <div class='how-vf-preview-bar'>
+            <span class='app-preview__field'>{{demo.preview.specimen}}</span>
+            <span class='app-btn app-btn--small'>{{demo.preview.reset}}</span>
+            <span class='app-preview__sizebox'>
+              <span class='app-preview__sizeval'>22</span>
+              <span class='app-preview__sizeunit'>pt</span>
+            </span>
+          </div>
+          <div class='how-vf-preview-box how-vf-preview-box--mid' aria-hidden='true'>
+            {{demo.preview.specimen}}
+            <p class='how-vf-preview-box__meta'>
+              <span>{{demo.how.customAxesPreview}}</span>
+              <span>{{demo.how.customAxesCoord}}</span>
+            </p>
+          </div>
+          <div class='setting-row'>
+            <span class='setting-label'>{{demo.how.cssWeights}}</span>
+            <span class='demo-toggle is-on'><span class='demo-toggle__track'></span></span>
+          </div>
+          <div class='how-vf-axes'>
+            <p class='how-vf-disclosure is-open'>&or; {{demo.how.customAxesCount}}</p>
+            <p class='how-vf-axes__hint'>{{demo.how.customAxesHint}}</p>
+            <p class='how-vf-axes__summary'>{{demo.how.customAxesSummary}}</p>
+            <div class='how-vf-axis'>
+              <div class='how-vf-axis__head'>
+                <span class='how-vf-axis__tag'>wght</span>
+                <span class='how-vf-axis__name'>Weight</span>
+                <span class='how-vf-axis__value'>550</span>
+              </div>
+              <span class='how-vf-axis__track' style='--how-axis-pos: 50%' aria-hidden='true'></span>
+            </div>
+            <div class='how-vf-axis'>
+              <div class='how-vf-axis__head'>
+                <span class='how-vf-axis__tag'>wdth</span>
+                <span class='how-vf-axis__name'>Width</span>
+                <span class='how-vf-axis__value'>85</span>
+              </div>
+              <span class='how-vf-axis__track' style='--how-axis-pos: 48%' aria-hidden='true'></span>
+            </div>
+            <div class='how-vf-axis'>
+              <div class='how-vf-axis__head'>
+                <span class='how-vf-axis__tag'>opsz</span>
+                <span class='how-vf-axis__name'>Optical Size</span>
+                <span class='how-vf-axis__value'>36</span>
+              </div>
+              <span class='how-vf-axis__track' style='--how-axis-pos: 21%' aria-hidden='true'></span>
+            </div>
+            <div class='how-vf-actions'>
+              <span class='app-btn app-btn--small'>{{demo.how.customAxesAdd}}</span>
+              <span class='app-btn app-btn--small'>{{demo.how.customAxesReset}}</span>
+            </div>
+            <ul class='how-vf-cuts' aria-hidden='true'>
+              <li>
+                <span>wght=550 wdth=85</span>
+                <span class='how-vf-cuts__trash' aria-hidden='true'></span>
+              </li>
+              <li>
+                <span>wght=700 opsz=36</span>
+                <span class='how-vf-cuts__trash' aria-hidden='true'></span>
+              </li>
+            </ul>
+          </div>
+          <h4 class='how-vf-foot'>
+            <span>{{demo.how.cutsExportCustom}}</span>
+            <span class='how-vf-foot__actions'>
+              <span class='app-btn app-btn--small is-ghost'>{{demo.how.vfCancel}}</span>
+              <span class='app-btn app-btn--small is-primary'>{{demo.how.convert}}</span>
+            </span>
+          </h4>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

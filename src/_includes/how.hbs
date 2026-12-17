@@ -1,0 +1,24 @@
+{{#if home.howRows.length}}
+<section class='section how' id='how'>
+  <div class='how-intro'>
+    <p class='hero-tag'>{{home.howEyebrow}}</p>
+    <h2>{{home.howTitle}}</h2>
+  </div>
+  {{#each home.howRows}}
+  {{#if flip}}
+  <article class='how-row how-row--flip'>
+  {{else}}
+  <article class='how-row'>
+  {{/if}}
+    <div class='how-copy'>
+      <p class='hero-tag'>{{tag}}</p>
+      <h3>{{title}}</h3>
+      <p>{{body}}</p>
+    </div>
+    <div class='how-visual'>
+      {{> (lookup this 'visualPartial') demo=../demo t=../t demoGlyphFace=../demoGlyphFace demoGlyphCells=../demoGlyphCells}}
+    </div>
+  </article>
+  {{/each}}
+</section>
+{{/if}}

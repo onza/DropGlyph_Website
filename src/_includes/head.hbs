@@ -1,7 +1,7 @@
 <meta charset='UTF-8' />
 <meta name='viewport' content='width=device-width, initial-scale=1.0' />
 <meta name='theme-color' content='{{site.themeColor}}' />
-<meta name='color-scheme' content='dark' />
+<meta name='color-scheme' content='{{site.colorScheme}}' />
 <meta name='referrer' content='strict-origin-when-cross-origin' />
 <script>(function(){var a="{{site.apex}}",h=location.hostname,o="{{site.url}}";if(h!==a&&h!=="www."+a)return;if(h==="www."+a||location.protocol==="http:")location.replace(o+location.pathname+location.search+location.hash)})()</script>
 <link
@@ -38,10 +38,7 @@
 <meta name='twitter:description' content='{{escapeAttr seo.description}}' />
 <meta name='twitter:image' content='{{absUrl site.ogImage}}' />
 <meta name='twitter:image:alt' content='{{escapeAttr seo.ogImageAlt}}' />
-<link rel='icon' href='/favicon.svg?v={{site.faviconVersion}}' type='image/svg+xml' sizes='any' />
-<link rel='icon' href='/favicon.png?v={{site.faviconVersion}}' type='image/png' sizes='32x32' />
-<link rel='shortcut icon' href='/favicon.ico?v={{site.faviconVersion}}' />
-<link rel='apple-touch-icon' href='/dropglyph-icon.png?v={{site.faviconVersion}}' />
+<link rel='icon' href='/favicon.svg' type='image/svg+xml' />
 <title>{{seo.title}}</title>
 {{#if jsonLd}}
   <script type='application/ld+json'>{{{jsonLd}}}</script>

@@ -1,0 +1,682 @@
+//
+// How-section static mockups: same dark app-window chrome as the hero demo.
+//
+
+.how {
+  .how-app.app-window {
+    width: min(100%, var(--hero-demo-width));
+    height: auto;
+    max-height: none;
+    margin-inline: auto;
+    font-size: 12px;
+
+    @media (min-width: 56.25rem) {
+      width: 100%;
+      max-width: none;
+      margin-inline: 0;
+    }
+  }
+
+  .how-app--tall.app-window {
+    min-height: 38rem;
+  }
+
+  .how-app--scene.app-window {
+    min-height: 34rem;
+  }
+
+  .how-app .app-main {
+    padding: 0.55rem 0.85rem 0.75rem;
+    gap: 0.65rem;
+  }
+
+  .how-app .app-dragzone {
+    min-height: 5.25rem;
+    padding: 0.75rem 0.65rem;
+  }
+
+  .how-app .app-preview__specimen {
+    min-height: 4.25rem;
+    font-size: 1.05rem;
+  }
+
+  .how-app--main .app-jobs__list {
+    display: flex;
+  }
+
+  .how-app--main .app-jobs__empty {
+    display: none;
+  }
+
+  .how-segmented {
+    display: inline-flex;
+    padding: 2px;
+    border-radius: 0.4rem;
+    background: hsl(0 0% 100% / 0.08);
+    border: 1px solid var(--app-border);
+  }
+
+  .how-segmented__item {
+    padding: 0.2rem 0.45rem;
+    border-radius: 0.32rem;
+    font-size: 0.62rem;
+    color: var(--app-muted);
+    line-height: 1.2;
+    white-space: nowrap;
+
+    &.is-active {
+      background: hsl(48 100% 50% / 0.22);
+      color: var(--app-text);
+      font-weight: 600;
+    }
+  }
+
+  .how-preview-extras {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .how-preview-extras__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.35rem;
+    padding: 0.18rem 0.28rem;
+    border: 1px solid var(--app-border);
+    border-radius: 0.32rem;
+    background: hsl(0 0% 100% / 0.05);
+    font-size: 0.58rem;
+    color: var(--app-muted);
+    line-height: 1;
+  }
+
+  .how-feature-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .how-feature-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.62rem;
+    color: var(--app-text);
+
+    &::before {
+      content: '';
+      width: 1.35rem;
+      height: 0.72rem;
+      border-radius: 999px;
+      background: var(--app-accent);
+      box-shadow: inset 0 0 0 1px hsl(0 0% 0% / 0.15);
+    }
+  }
+
+  .how-job-files {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: 0.15rem;
+    padding-top: 0.35rem;
+    border-top: 1px solid hsl(0 0% 100% / 0.06);
+  }
+
+  .how-job-file {
+    padding: 0.12rem 0.35rem;
+    border-radius: 0.3rem;
+    background: hsl(48 100% 50% / 0.12);
+    border: 1px solid hsl(48 100% 50% / 0.28);
+    font-size: 0.58rem;
+    color: var(--app-text);
+  }
+
+  .how-app .demo-row {
+    grid-template-columns: 1.1rem 1fr auto;
+  }
+
+  .how-app .demo-row--expanded {
+    border-color: hsl(48 100% 50% / 0.45);
+    background: hsl(48 100% 50% / 0.05);
+  }
+
+  .how-app--settings .app-settings {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    padding: 0.45rem 0.55rem 0.55rem;
+  }
+
+  .how-settings-layout {
+    display: grid;
+    grid-template-columns: 6.25rem 1fr;
+    gap: 0.35rem;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .how-settings-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.08rem;
+    padding: 0.15rem 0.2rem 0 0;
+
+    span {
+      padding: 0.34rem 0.45rem;
+      border-radius: 7px;
+      font-size: 0.66rem;
+      line-height: 1.25;
+      color: var(--app-text);
+      white-space: nowrap;
+
+      &.is-active {
+        background: #0a84ff;
+        color: #fff;
+        font-weight: 600;
+      }
+    }
+  }
+
+  @each $pane in output, css, subsetting, variable, presets, hints {
+    .how-app[data-pane='#{$pane}'] .how-settings-nav [data-nav='#{$pane}'] {
+      background: #0a84ff;
+      color: #fff;
+      font-weight: 600;
+    }
+  }
+
+  .how-css-preview {
+    margin: 0;
+    padding: 0.55rem 0.65rem;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.58rem;
+    line-height: 1.45;
+    color: var(--app-muted);
+    white-space: pre;
+    overflow: hidden;
+  }
+
+  .how-preset-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    padding: 0.5rem 0.62rem 0.55rem;
+
+    .app-btn.is-disabled {
+      opacity: 0.42;
+      color: var(--app-dim);
+    }
+  }
+
+  .how-setting-inline {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-width: 0;
+    justify-self: end;
+
+    .how-setting-field {
+      width: 7.5rem;
+      flex: 1;
+    }
+  }
+
+  .how-app--settings .settings-content {
+    min-height: 0;
+    overflow-y: auto;
+    font-size: 0.72rem;
+  }
+
+  .how-app--settings .settings-section-label {
+    font-size: 0.66rem;
+    margin: 0.55rem 0 0.28rem;
+  }
+
+  .how-app--settings .setting-row {
+    padding: 0.52rem 0.62rem;
+  }
+
+  .how-setting-hint {
+    margin: 0.35rem 0 0;
+    padding: 0 0.2rem 0.45rem;
+    font-size: 0.6rem;
+    line-height: 1.4;
+    color: var(--app-dim);
+
+    &--inset {
+      margin: 0.2rem 0 0;
+      padding: 0;
+      grid-column: 1 / -1;
+    }
+
+    &--pane {
+      margin: 0.4rem 0 0;
+      padding: 0 0.62rem 0.2rem;
+    }
+  }
+
+  .how-setting-field {
+    display: block;
+    width: 100%;
+    padding: 0.42rem 0.5rem;
+    border-radius: 0.45rem;
+    background: hsl(0 0% 100% / 0.06);
+    color: var(--app-dim);
+    font-size: 0.64rem;
+    line-height: 1.3;
+  }
+
+  .how-setting-choose {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 0.68rem;
+    color: var(--app-muted);
+
+    &::after {
+      content: '▾';
+      opacity: 0.6;
+      font-size: 0.55rem;
+    }
+  }
+
+  .how-scene-backdrop {
+    position: absolute;
+    inset: 2rem 0 0;
+    z-index: 1;
+    padding: 0.35rem 0.55rem;
+    opacity: 0.35;
+    pointer-events: none;
+    filter: blur(0.5px);
+  }
+
+  .how-scene-backdrop .app-settings {
+    display: flex;
+    padding: 0;
+  }
+
+  .how-glyph-sheet {
+    position: absolute;
+    inset: 1.85rem 0.5rem 0.5rem;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 0.65rem 0.7rem;
+    border-radius: 0.65rem;
+    background: hsl(240 3% 13% / 0.98);
+    border: 1px solid var(--app-border);
+    box-shadow: 0 16px 40px hsl(0 0% 0% / 0.45);
+  }
+
+  .how-glyph-sheet__toolbar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .how-glyph-sheet__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.08rem;
+    min-width: 0;
+
+    strong {
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    span {
+      font-size: 0.64rem;
+      color: var(--app-muted);
+    }
+  }
+
+  .how-glyph-filters {
+    display: grid;
+    grid-template-columns: 1.2fr auto auto minmax(4.5rem, 1fr);
+    gap: 0.3rem;
+    align-items: center;
+    margin-bottom: 0.4rem;
+
+    span {
+      padding: 0.3rem 0.42rem;
+      border-radius: 0.35rem;
+      background: var(--app-panel);
+      border: 1px solid var(--app-border);
+      font-size: 0.6rem;
+      color: var(--app-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  .how-glyph-zoom {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-width: 0;
+    font-size: 0.58rem;
+    color: var(--app-muted);
+
+    > span:last-child {
+      flex: 1;
+      height: 0.2rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--app-accent) 0% 62%, hsl(0 0% 100% / 0.15) 62% 100%);
+    }
+  }
+
+  .how-glyph-grid {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(2.1rem, 1fr));
+    gap: 0.28rem;
+    align-content: start;
+  }
+
+  .how-glyph-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.08rem;
+    aspect-ratio: 1;
+    padding: 0.15rem 0.08rem 0.2rem;
+    border-radius: 0.3rem;
+    background: hsl(0 0% 100% / 0.04);
+    font-size: 0.78rem;
+    line-height: 1;
+
+    small {
+      font-size: 0.42rem;
+      font-family:
+        -apple-system, system-ui, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--app-dim);
+    }
+
+    &[data-face='cutive'] {
+      font-family: 'Cutive Mono', ui-monospace, monospace;
+    }
+
+    &[data-face='plex'] {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    }
+
+    &[data-face='bricolage'] {
+      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    }
+
+    &[data-face='jp'] {
+      font-family:
+        'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', YuGothic,
+        sans-serif;
+    }
+  }
+
+  .how-vf-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem;
+    background: hsl(0 0% 0% / 0.48);
+  }
+
+  .how-vf-modal {
+    width: 100%;
+    max-width: 19rem;
+    max-height: calc(100% - 1rem);
+    overflow-y: auto;
+    padding: 0.7rem 0.75rem;
+    border-radius: 0.7rem;
+    background: hsl(240 3% 13% / 0.98);
+    border: 1px solid var(--app-border);
+    box-shadow: 0 18px 44px hsl(0 0% 0% / 0.55);
+  }
+
+  .how-vf-modal h3 {
+    margin: 0 0 0.3rem;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+
+  .how-vf-modal__lead {
+    margin: 0 0 0.55rem;
+    font-size: 0.6rem;
+    line-height: 1.35;
+    color: var(--app-muted);
+  }
+
+  .how-vf-preview-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.28rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .how-vf-preview-box {
+    margin-bottom: 0.45rem;
+    padding: 0.55rem 0.5rem;
+    border: 1px solid var(--app-border);
+    border-radius: 0.45rem;
+    background: hsl(0 0% 100% / 0.03);
+    font-size: 0.72rem;
+    line-height: 1.35;
+    font-weight: 200;
+    font-family: system-ui, sans-serif;
+  }
+
+  .how-vf-preview-box__meta {
+    display: flex;
+    justify-content: space-between;
+    margin: 0.35rem 0 0;
+    font-size: 0.55rem;
+    color: var(--app-dim);
+  }
+
+  .how-vf-checklist {
+    margin: 0 0 0.4rem;
+    padding: 0.45rem 0.5rem;
+    border-radius: 0.5rem;
+    background: var(--app-panel);
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin: 0.18rem 0;
+      font-size: 0.62rem;
+      color: var(--app-text);
+
+      &::before {
+        content: '✓';
+        display: grid;
+        place-items: center;
+        width: 0.75rem;
+        height: 0.75rem;
+        border-radius: 0.2rem;
+        background: var(--app-accent);
+        color: hsl(0 0% 8%);
+        font-size: 0.55rem;
+        font-weight: 700;
+      }
+    }
+  }
+
+  .how-vf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .how-vf-actions .app-btn.is-ghost {
+    background: transparent;
+  }
+
+  .how-vf-actions .app-btn.is-primary {
+    margin-left: auto;
+    background: var(--app-accent);
+    border-color: hsl(48 100% 42% / 0.5);
+    color: hsl(0 0% 8%);
+    font-weight: 600;
+  }
+
+  .how-vf-disclosure {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 0.25rem 0 0.45rem;
+    font-size: 0.6rem;
+    color: var(--app-muted);
+
+    &.is-open {
+      margin-bottom: 0.35rem;
+      color: var(--app-text);
+      font-weight: 600;
+    }
+  }
+
+  .how-vf-modal--axes {
+    max-width: 20rem;
+  }
+
+  .how-vf-preview-box--mid {
+    font-weight: 500;
+  }
+
+  .how-vf-axes {
+    margin: 0.15rem 0 0.35rem;
+    padding: 0.4rem 0.45rem 0.45rem;
+    border-radius: 0.5rem;
+    background: var(--app-panel);
+    border: 1px solid hsl(0 0% 100% / 0.05);
+  }
+
+  .how-vf-axes__hint,
+  .how-vf-axes__summary {
+    margin: 0 0 0.35rem;
+    font-size: 0.55rem;
+    line-height: 1.35;
+    color: var(--app-dim);
+  }
+
+  .how-vf-axes__summary {
+    margin-bottom: 0.45rem;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    letter-spacing: -0.01em;
+  }
+
+  .how-vf-axis {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .how-vf-axis__head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    font-size: 0.58rem;
+  }
+
+  .how-vf-axis__tag {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    color: var(--app-dim);
+  }
+
+  .how-vf-axis__name {
+    color: var(--app-muted);
+  }
+
+  .how-vf-axis__value {
+    margin-left: auto;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    color: var(--app-text);
+  }
+
+  .how-vf-axis__track {
+    position: relative;
+    display: block;
+    height: 0.22rem;
+    border-radius: 999px;
+    background: hsl(0 0% 100% / 0.12);
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: var(--how-axis-pos, 50%);
+      width: 0.72rem;
+      height: 0.72rem;
+      border-radius: 50%;
+      background: var(--app-accent);
+      border: 1px solid hsl(48 100% 30% / 0.45);
+      box-shadow: 0 1px 3px hsl(0 0% 0% / 0.35);
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  .how-vf-cuts {
+    margin: 0.35rem 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin: 0.2rem 0;
+      padding: 0.22rem 0.3rem;
+      border-radius: 0.3rem;
+      background: hsl(0 0% 100% / 0.04);
+      font-size: 0.55rem;
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      color: var(--app-text);
+    }
+  }
+
+  .how-vf-cuts__trash {
+    margin-left: auto;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 0.1rem;
+    background:
+      linear-gradient(135deg, transparent 42%, hsl(0 70% 62%) 42% 58%, transparent 58%),
+      linear-gradient(45deg, transparent 42%, hsl(0 70% 62%) 42% 58%, transparent 58%);
+    opacity: 0.75;
+  }
+
+  .how-vf-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.35rem;
+    padding-top: 0.35rem;
+    border-top: 1px solid hsl(0 0% 100% / 0.06);
+    font-size: 0.58rem;
+    color: var(--app-dim);
+  }
+
+  .how-vf-foot__actions {
+    display: flex;
+    gap: 0.3rem;
+  }
+}

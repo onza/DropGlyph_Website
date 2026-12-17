@@ -1,0 +1,74 @@
+<div class='app-window how-app how-app--settings how-app--scene' data-pane='output' aria-hidden='true'>
+  <div class='app-window__clip'>
+    {{> how/titlebar}}
+    <div class='app-window__body'>
+      <div class='app-settings'>
+        <div class='app-settings__toolbar'>
+          <span class='app-link app-settings-back'>
+            <svg width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='m15 18-6-6 6-6'/></svg>
+            {{demo.settings.back}}
+          </span>
+          <span class='app-settings__title'>{{demo.settings.title}}</span>
+          <span class='app-settings__toolbar-spacer'></span>
+        </div>
+        <div class='how-settings-layout'>
+          {{> how/settings-nav}}
+          <div class='settings-content'>
+            <p class='settings-section-label'>{{demo.chipWebfonts}}</p>
+            <div class='settings-group'>
+              <div class='setting-row'>
+                <span class='setting-label'>{{demo.settings.webfonts}}</span>
+                <span class='demo-toggle is-on'><span class='demo-toggle__track'></span></span>
+              </div>
+              <div class='setting-row'>
+                <span class='setting-label'>WOFF2</span>
+                <span class='setting-static'>{{demo.settings.alwaysOn}}</span>
+              </div>
+              <div class='setting-row'>
+                <span class='setting-label'>WOFF</span>
+                <span class='demo-toggle is-on'><span class='demo-toggle__track'></span></span>
+              </div>
+              <div class='setting-row'>
+                <span class='setting-label'>{{demo.settings.css}}</span>
+                <span class='demo-toggle is-on'><span class='demo-toggle__track'></span></span>
+              </div>
+              <div class='setting-row'>
+                <span class='setting-label'>{{demo.how.oneCssAllFaces}}</span>
+                <span class='demo-toggle is-on'><span class='demo-toggle__track'></span></span>
+              </div>
+              <div class='setting-row'>
+                <span class='setting-label'>{{demo.settings.copyOriginal}}</span>
+                <span class='demo-toggle is-on'><span class='demo-toggle__track'></span></span>
+              </div>
+            </div>
+            <p class='settings-section-label'>{{demo.settings.desktop}}</p>
+            <div class='settings-group'>
+              <div class='setting-row'>
+                <span class='setting-label'>{{demo.settings.emitOtf}}</span>
+                <span class='demo-toggle'><span class='demo-toggle__track'></span></span>
+              </div>
+              <div class='setting-row'>
+                <span class='setting-label'>{{demo.settings.emitTtf}}</span>
+                <span class='demo-toggle'><span class='demo-toggle__track'></span></span>
+              </div>
+            </div>
+            <p class='settings-section-label'>{{demo.folder.label}}</p>
+            <div class='settings-group'>
+              <div class='setting-row setting-row--path'>
+                <span class='setting-path'>{{demo.how.settingsOutputPath}}</span>
+                <span class='app-btn app-btn--small'>{{demo.folder.choose}}</span>
+              </div>
+            </div>
+            <p class='settings-section-label'>{{demo.how.reportSection}}</p>
+            <div class='settings-group'>
+              <div class='setting-row'>
+                <span class='setting-label'>{{demo.how.jobReport}}</span>
+                <span class='demo-toggle'><span class='demo-toggle__track'></span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

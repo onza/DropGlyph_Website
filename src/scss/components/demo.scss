@@ -241,6 +241,11 @@
   font-size: 0.6875rem;
 }
 
+.app-btn.is-disabled {
+  opacity: 0.42;
+  color: var(--app-dim);
+}
+
 .app-dragzone {
   position: relative;
   display: flex;
@@ -441,6 +446,13 @@
   &[data-face='bricolage'] {
     font-family: 'Bricolage Grotesque', system-ui, sans-serif;
     font-weight: 500;
+  }
+
+  &[data-face='jp'] {
+    font-family:
+      'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', YuGothic,
+      sans-serif;
+    font-weight: 400;
   }
 }
 
@@ -665,6 +677,81 @@
   flex-shrink: 0;
 }
 
+.app-glyph-browser__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.app-glyph-browser__search,
+.app-glyph-browser__select {
+  min-width: 0;
+  padding: 0.35rem 0.45rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.4rem;
+  background: hsl(0 0% 0% / 0.25);
+  color: var(--app-dim);
+  font-size: 0.62rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-glyph-browser__search {
+  flex: 1 1 7rem;
+}
+
+.app-glyph-browser__select {
+  flex: 0 1 auto;
+}
+
+.app-glyph-browser__select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  color: var(--app-muted);
+
+  &::after {
+    content: '▾';
+    opacity: 0.55;
+    font-size: 0.5rem;
+  }
+}
+
+.app-glyph-browser__zoom {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: 1 1 6rem;
+  min-width: 5.5rem;
+  font-size: 0.62rem;
+  color: var(--app-muted);
+}
+
+.app-glyph-browser__zoom-track {
+  position: relative;
+  flex: 1;
+  height: 0.2rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--app-accent) 0% 62%, hsl(0 0% 100% / 0.16) 62% 100%);
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 62%;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 2px hsl(0 0% 0% / 0.35);
+    transform: translate(-50%, -50%);
+  }
+}
+
 .app-glyph-browser__meta {
   display: flex;
   flex-direction: column;
@@ -696,25 +783,46 @@
 
 .app-glyph-cell {
   aspect-ratio: 1;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  padding: 0.2rem 0.1rem 0.25rem;
   border-radius: 0.35rem;
-  background: hsl(0 0% 100% / 0.04);
+  background: hsl(0 0% 100% / 0.045);
   color: var(--app-text);
-  font-size: 1rem;
   line-height: 1;
+}
 
-  &[data-face='cutive'] {
-    font-family: 'Cutive Mono', ui-monospace, monospace;
-  }
+.app-glyph-cell__glyph {
+  font-size: 0.95rem;
+  line-height: 1;
+}
 
-  &[data-face='plex'] {
-    font-family: 'IBM Plex Mono', ui-monospace, monospace;
-  }
+.app-glyph-cell__code {
+  font-size: 0.42rem;
+  font-family:
+    -apple-system, system-ui, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--app-dim);
+  letter-spacing: 0.01em;
+}
 
-  &[data-face='bricolage'] {
-    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
-  }
+.app-glyph-cell[data-face='cutive'] .app-glyph-cell__glyph {
+  font-family: 'Cutive Mono', ui-monospace, monospace;
+}
+
+.app-glyph-cell[data-face='plex'] .app-glyph-cell__glyph {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+.app-glyph-cell[data-face='bricolage'] .app-glyph-cell__glyph {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+}
+
+.app-glyph-cell[data-face='jp'] .app-glyph-cell__glyph {
+  font-family:
+    'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', YuGothic, sans-serif;
 }
 
 .app-settings {
@@ -722,7 +830,228 @@
   flex: 1;
   flex-direction: column;
   min-height: 0;
-  padding: 0.65rem 1rem 1rem;
+  padding: 0.55rem 0.65rem 0.75rem;
+}
+
+.settings-layout {
+  display: grid;
+  grid-template-columns: 6.25rem 1fr;
+  gap: 0.35rem;
+  flex: 1;
+  min-height: 0;
+}
+
+.settings-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  padding: 0.1rem 0.15rem 0 0;
+
+  span {
+    padding: 0.34rem 0.45rem;
+    border-radius: 7px;
+    font-size: 0.68rem;
+    line-height: 1.25;
+    color: var(--app-text);
+    white-space: nowrap;
+
+    &.is-active {
+      background: #0a84ff;
+      color: #fff;
+      font-weight: 600;
+    }
+  }
+}
+
+.settings-pane {
+  &[hidden] {
+    display: none;
+  }
+}
+
+.setting-field {
+  display: block;
+  min-width: 0;
+  max-width: 9rem;
+  padding: 0.35rem 0.45rem;
+  border-radius: 0.4rem;
+  background: hsl(0 0% 100% / 0.06);
+  color: var(--app-dim);
+  font-size: 0.65rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  justify-self: end;
+
+  &--muted {
+    opacity: 0.55;
+  }
+
+  &--input {
+    display: inline-flex;
+    align-items: center;
+    min-width: 6.5rem;
+    width: 7rem;
+    max-width: none;
+    min-height: 1.55rem;
+    border: 1px solid hsl(0 0% 100% / 0.14);
+    background: hsl(0 0% 0% / 0.28);
+    color: var(--app-text);
+    box-sizing: border-box;
+
+    &.is-focused {
+      border-color: #0a84ff;
+      box-shadow: 0 0 0 2px hsl(211 100% 52% / 0.35);
+    }
+  }
+}
+
+.setting-caret {
+  display: inline-block;
+  width: 1px;
+  height: 0.85em;
+  margin-left: 1px;
+  background: var(--app-text);
+  animation: demo-caret-blink 1s steps(1) infinite;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+@keyframes demo-caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.setting-choose-wrap {
+  position: relative;
+  justify-self: end;
+}
+
+.setting-choose {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.7rem;
+  color: var(--app-muted);
+  justify-self: end;
+
+  &::after {
+    content: '▾';
+    opacity: 0.6;
+    font-size: 0.55rem;
+  }
+
+  &.is-open::after {
+    content: '▴';
+  }
+}
+
+.settings-menu {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  right: 0;
+  z-index: 5;
+  min-width: 8.5rem;
+  padding: 0.3rem;
+  border-radius: 0.55rem;
+  background: hsl(0 0% 16% / 0.96);
+  border: 1px solid hsl(0 0% 100% / 0.1);
+  box-shadow: 0 10px 28px hsl(0 0% 0% / 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.settings-menu__item {
+  padding: 0.38rem 0.55rem 0.38rem 1.35rem;
+  border-radius: 0.35rem;
+  font-size: 0.68rem;
+  line-height: 1.25;
+  color: var(--app-text);
+  white-space: nowrap;
+  position: relative;
+
+  &.is-checked::before {
+    content: '✓';
+    position: absolute;
+    left: 0.4rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.62rem;
+    color: var(--app-text);
+  }
+}
+
+.setting-inline {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  justify-self: end;
+
+  .setting-field {
+    width: 7rem;
+    max-width: none;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.settings-hint {
+  margin: 0.35rem 0 0;
+  padding: 0 0.15rem 0.4rem;
+  font-size: 0.62rem;
+  line-height: 1.4;
+  color: var(--app-dim);
+
+  &[hidden] {
+    display: none;
+  }
+
+  &--inset {
+    margin: 0.2rem 0 0;
+    padding: 0;
+    grid-column: 1 / -1;
+  }
+
+  &--pane {
+    margin: 0.45rem 0 0;
+    padding: 0 0.85rem 0.2rem;
+  }
+}
+
+.settings-css-preview {
+  margin: 0;
+  padding: 0.55rem 0.65rem;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 0.58rem;
+  line-height: 1.45;
+  color: var(--app-muted);
+  white-space: pre;
+  overflow: hidden;
+}
+
+.settings-preset-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0.5rem 0.62rem 0.55rem;
 }
 
 .app-settings__toolbar {
@@ -752,6 +1081,10 @@
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+
+  &:has(.settings-menu:not([hidden])) {
+    overflow: visible;
+  }
 }
 
 .settings-section-label {
@@ -770,6 +1103,10 @@
   border-radius: 0.7rem;
   background: var(--app-panel);
   overflow: hidden;
+
+  &:has(.settings-menu:not([hidden])) {
+    overflow: visible;
+  }
 }
 
 .setting-row {
@@ -789,6 +1126,21 @@
   gap: 0.6rem;
 }
 
+.setting-row--with-hint {
+  align-items: start;
+  row-gap: 0.2rem;
+}
+
+[data-demo-subset-details] {
+  &[hidden] {
+    display: none;
+  }
+
+  .setting-row:last-child {
+    border-bottom: none;
+  }
+}
+
 .setting-label {
   font-size: 0.8125rem;
   color: var(--app-text);
@@ -806,6 +1158,15 @@
 .setting-static {
   font-size: 0.75rem;
   color: var(--app-muted);
+  justify-self: end;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.settings-group:has(> [data-demo-subset-details][hidden]) > .setting-row {
+  border-bottom: none;
 }
 
 .settings-chevron {
@@ -947,7 +1308,7 @@
 
 @media (max-width: 959px) {
   .app-window {
-    width: min(480px, 100%);
+    width: min(var(--hero-demo-width, 36rem), 100%);
     height: auto;
     min-height: 36rem;
     max-height: none;

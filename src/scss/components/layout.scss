@@ -14,6 +14,20 @@ main > .section:first-child {
 main > .section:last-child {
   padding-bottom: var(--section-gap);
 }
+
+/* Shared marketing section titles (pitch, features, how, download). */
+.section > h2,
+.pitch-copy > h2,
+.how .how-intro > h2 {
+  width: 100%;
+  max-width: none;
+  margin: 0 0 2.5rem;
+  text-align: center;
+  font-size: var(--size-h2);
+  font-weight: 800;
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.15;
+}
 .ambient {
   position: fixed;
   inset: 0;
@@ -31,26 +45,14 @@ main > .section:last-child {
     height: 95vmax;
     top: -32vmax;
     left: -22vmax;
-    background: radial-gradient(
-      circle,
-      hsl(48 100% 50% / 0.22) 0%,
-      hsl(42 90% 40% / 0.12) 32%,
-      hsl(38 70% 22% / 0.05) 52%,
-      transparent 72%
-    );
+    background: var(--ambient-a);
   }
   &::after {
     width: 85vmax;
     height: 85vmax;
     bottom: -28vmax;
     right: -18vmax;
-    background: radial-gradient(
-      circle,
-      hsl(36 95% 42% / 0.18) 0%,
-      hsl(32 80% 28% / 0.09) 35%,
-      hsl(30 60% 14% / 0.03) 55%,
-      transparent 75%
-    );
+    background: var(--ambient-b);
   }
 }
 .grain {
@@ -58,7 +60,7 @@ main > .section:last-child {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  opacity: 0.018;
+  opacity: var(--grain-opacity);
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 256px 256px;
   mix-blend-mode: soft-light;

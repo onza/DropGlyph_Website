@@ -8,16 +8,17 @@
     "heroTag",
     "heroTitle",
     "heroSub",
-    "audiencesHeading",
     "audiences",
     "whyHeading",
-    "features"
+    "features",
+    "howEyebrow",
+    "howTitle",
+    "howRows"
   ],
   "properties": {
     "heroTag": { "type": "string", "minLength": 1 },
     "heroTitle": { "type": "string", "minLength": 1 },
     "heroSub": { "type": "string", "minLength": 1 },
-    "audiencesHeading": { "type": "string", "minLength": 1 },
     "audiences": {
       "type": "array",
       "minItems": 3,
@@ -46,6 +47,36 @@
           "title": { "type": "string", "minLength": 1 },
           "body": { "type": "string", "minLength": 1 },
           "rich": { "type": "boolean" }
+        }
+      }
+    },
+    "howEyebrow": { "type": "string", "minLength": 1 },
+    "howTitle": { "type": "string", "minLength": 1 },
+    "howRows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tag", "title", "body", "visual"],
+        "properties": {
+          "tag": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "body": { "type": "string", "minLength": 1 },
+          "visual": {
+            "type": "string",
+            "enum": [
+              "after-convert",
+              "glyph-preview",
+              "settings-output",
+              "settings-css",
+              "settings-subsetting",
+              "settings-variable",
+              "settings-presets",
+              "variable-instance",
+              "variable-custom-axes"
+            ]
+          }
         }
       }
     }

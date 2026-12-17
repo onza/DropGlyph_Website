@@ -1,5 +1,3 @@
-import '../scss/base/demo-fonts.scss'
-import '../scss/components/demo.scss'
 import { demoGlyphsByFace } from './demo-glyphs.js'
 
 const CONVERT_MS = 1400
@@ -33,8 +31,41 @@ export function initDemo() {
   const jobsEmpty = heroDemo?.querySelector('[data-demo-jobs-empty]')
   const jobsList = heroDemo?.querySelector('[data-demo-jobs-list]')
   const emitOtfToggle = heroDemo?.querySelector('[data-demo-toggle="emit-otf"]')
+  const settingsNavItems = [...(heroDemo?.querySelectorAll('[data-demo-settings-nav]') ?? [])]
+  const settingsPanes = [...(heroDemo?.querySelectorAll('[data-demo-settings-pane]') ?? [])]
   const demoRows = [...(heroDemo?.querySelectorAll('[data-demo-row]') ?? [])]
   const demoToggles = [...(heroDemo?.querySelectorAll('[data-demo-control="toggle"]') ?? [])]
+  const SETTINGS_TOUR_PANES = ['output', 'css', 'subsetting', 'variable', 'presets']
+  const SETTINGS_TOGGLES_OFF = new Set([
+    'emit-otf',
+    'emit-ttf',
+    'job-report',
+    'css-family',
+    'subset',
+    'instantiate-vf',
+  ])
+  const TYPE_CHAR_MS = 110
+  const cssFamilyToggle = heroDemo?.querySelector('[data-demo-css-family-toggle]')
+  const cssFamilyFromFile = heroDemo?.querySelector('[data-demo-css-family-from-file]')
+  const cssFamilyCustom = heroDemo?.querySelector('[data-demo-css-family-custom]')
+  const cssFamilyInput = heroDemo?.querySelector('[data-demo-css-family-input]')
+  const cssFamilyValue = heroDemo?.querySelector('[data-demo-css-family-value]')
+  const cssFamilyCaret = heroDemo?.querySelector('[data-demo-css-family-caret]')
+  const cssFamilyApply = heroDemo?.querySelector('[data-demo-css-family-apply]')
+  const cssPreview = heroDemo?.querySelector('[data-demo-css-preview]')
+  const subsetToggle = heroDemo?.querySelector('[data-demo-subset-toggle]')
+  const subsetDetails = heroDemo?.querySelector('[data-demo-subset-details]')
+  const subsetHint = heroDemo?.querySelector('[data-demo-subset-hint]')
+  const vfToggle = heroDemo?.querySelector('[data-demo-vf-toggle]')
+  const vfHintOn = heroDemo?.querySelector('[data-demo-vf-hint-on]')
+  const vfHintOff = heroDemo?.querySelector('[data-demo-vf-hint-off]')
+  const presetTrigger = heroDemo?.querySelector('[data-demo-preset-trigger]')
+  const presetMenu = heroDemo?.querySelector('[data-demo-preset-menu]')
+  const cssFaceDefault =
+    heroDemo?.querySelector('[data-demo-css-face-default]')?.textContent?.trim() ?? ''
+  const cssFaceCustom =
+    heroDemo?.querySelector('[data-demo-css-face-custom]')?.textContent?.trim() ?? ''
+  const glyphsUnicodeLabel = heroDemo.dataset.demoGlyphsUnicode ?? 'glyphs with Unicode'
   const preview = heroDemo?.querySelector('[data-demo-preview]')
   const previewBody = heroDemo?.querySelector('[data-demo-preview-body]')
   const previewPlaceholder = heroDemo?.querySelector('[data-demo-preview-placeholder]')
@@ -51,7 +82,6 @@ export function initDemo() {
   if (!demoRows.length || !heroDemo) return
 
   const convertingTemplate = heroDemo.dataset.demoConverting ?? 'Converting %s…'
-  const glyphsTotalTemplate = heroDemo.dataset.demoGlyphsTotal ?? '%s glyphs total'
   const specimenText = previewSpecimen?.textContent?.trim() ?? ''
 
   function convertingText(filename) {
@@ -70,6 +100,85 @@ export function initDemo() {
 
   function setSettingsMode(active) {
     heroDemo.classList.toggle('is-settings', active)
+    if (active) setSettingsPane('output')
+  }
+
+  function setSettingsPane(pane) {
+    settingsNavItems.forEach((item) => {
+      item.classList.toggle('is-active', item.dataset.demoSettingsNav === pane)
+    })
+    settingsPanes.forEach((el) => {
+      const active = el.dataset.demoSettingsPane === pane
+      el.classList.toggle('is-active', active)
+      el.hidden = !active
+      if (active) el.scrollTop = 0
+    })
+    const content = heroDemo.querySelector('.settings-content')
+    if (content) content.scrollTop = 0
+  }
+
+  function escapeHtml(value) {
+    return String(value)
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+  }
+
+  function unicodeLabel(ch) {
+    const cp = ch.codePointAt(0) ?? 0
+    return `U+${cp.toString(16).toUpperCase().padStart(4, '0')}`
+  }
+
+  function cssPreviewFor(name) {
+    if (!name) return cssFaceCustom.replace(/"foo"/, '""')
+    return cssFaceCustom.replace(/"foo"/, `"${name}"`)
+  }
+
+  function setCssCustomFamily(active, name = '', { focused = false } = {}) {
+    cssFamilyToggle?.classList.toggle('is-on', active)
+    if (cssFamilyFromFile) cssFamilyFromFile.hidden = active
+    if (cssFamilyCustom) cssFamilyCustom.hidden = !active
+    if (cssFamilyValue) cssFamilyValue.textContent = name
+    cssFamilyInput?.classList.toggle('is-focused', focused)
+    if (cssFamilyCaret) cssFamilyCaret.hidden = !focused
+    if (cssPreview) {
+      cssPreview.textContent = active ? cssPreviewFor(name) : cssFaceDefault
+    }
+  }
+
+  function setSubsetting(active) {
+    subsetToggle?.classList.toggle('is-on', active)
+    if (subsetDetails) subsetDetails.hidden = !active
+    if (subsetHint) subsetHint.hidden = !active
+  }
+
+  function setInstantiateVf(active) {
+    if (vfToggle) {
+      vfToggle.classList.toggle('is-on', Boolean(active))
+    }
+    if (vfHintOn) vfHintOn.hidden = !active
+    if (vfHintOff) vfHintOff.hidden = Boolean(active)
+  }
+
+  function setPresetMenu(open) {
+    if (presetMenu) presetMenu.hidden = !open
+    presetTrigger?.classList.toggle('is-open', open)
+  }
+
+  async function typeCssFamily(text, runId) {
+    if (!cssFamilyValue || !cssFamilyInput) return false
+    cssFamilyValue.textContent = ''
+    cssFamilyInput.classList.add('is-focused')
+    if (cssFamilyCaret) cssFamilyCaret.hidden = false
+    if (cssPreview) cssPreview.textContent = cssPreviewFor('')
+    for (const ch of text) {
+      cssFamilyValue.textContent += ch
+      if (cssPreview) cssPreview.textContent = cssPreviewFor(cssFamilyValue.textContent)
+      await sleep(TYPE_CHAR_MS)
+      if (runId !== demoRunId) return false
+    }
+    return true
   }
 
   function setGlyphBrowserMode(active, row) {
@@ -85,11 +194,14 @@ export function initDemo() {
     const count = countMatch ? countMatch[0].replace(/[^\d]/g, '') : String([...glyphChars].length)
 
     if (glyphName) glyphName.textContent = name
-    if (glyphTotal) glyphTotal.textContent = glyphsTotalTemplate.replace('%s', count)
+    if (glyphTotal) glyphTotal.textContent = `${count} ${glyphsUnicodeLabel}`
     if (glyphGrid) {
       glyphGrid.dataset.face = face
       glyphGrid.innerHTML = [...glyphChars]
-        .map((ch) => `<span class="app-glyph-cell" data-face="${face}">${ch}</span>`)
+        .map(
+          (ch) =>
+            `<span class="app-glyph-cell" data-face="${face}"><span class="app-glyph-cell__glyph">${escapeHtml(ch)}</span><small class="app-glyph-cell__code">${unicodeLabel(ch)}</small></span>`,
+        )
         .join('')
     }
   }
@@ -163,9 +275,17 @@ export function initDemo() {
   function resetSettingsControls() {
     demoToggles.forEach((toggle) => {
       const key = toggle.dataset.demoToggle
-      const onByDefault = key !== 'emit-otf' && key !== 'emit-ttf'
-      toggle.classList.toggle('is-on', onByDefault)
+      toggle.classList.toggle('is-on', !SETTINGS_TOGGLES_OFF.has(key))
     })
+    setCssCustomFamily(false)
+    setSubsetting(false)
+    setInstantiateVf(false)
+    setPresetMenu(false)
+    setSettingsPane('output')
+  }
+
+  function defaultPreviewFace() {
+    return demoRows[0]?.dataset.previewFace ?? 'cutive'
   }
 
   function clearPreview() {
@@ -177,7 +297,7 @@ export function initDemo() {
     if (previewName) previewName.textContent = ''
     if (previewGlyphs) previewGlyphs.textContent = ''
     if (previewSpecimen) {
-      previewSpecimen.dataset.face = 'cutive'
+      previewSpecimen.dataset.face = defaultPreviewFace()
       previewSpecimen.textContent = specimenText
     }
     if (previewField) previewField.textContent = specimenText
@@ -460,10 +580,13 @@ export function initDemo() {
 
   async function runSettingsTour(runId) {
     if (!settingsBtn || !settingsBack) return runId === demoRunId
+    resetSettingsControls()
     showPointer()
     if (!(await movePointerTo(settingsBtn, runId))) return false
     if (!(await pointerPress(runId))) return false
     setSettingsMode(true)
+    resetSettingsControls()
+    setSettingsPane('output')
     await sleep(CONTROL_PAUSE_MS)
     if (runId !== demoRunId) return false
 
@@ -479,6 +602,94 @@ export function initDemo() {
       emitOtfToggle.classList.remove('is-on')
       await sleep(CONTROL_PAUSE_MS)
       if (runId !== demoRunId) return false
+    }
+
+    for (const pane of SETTINGS_TOUR_PANES.slice(1)) {
+      const navItem = settingsNavItems.find((item) => item.dataset.demoSettingsNav === pane)
+      if (!navItem) continue
+      if (!(await movePointerTo(navItem, runId))) return false
+      if (!(await pointerPress(runId))) return false
+      setSettingsPane(pane)
+      if (pane === 'css') setCssCustomFamily(false)
+      if (pane === 'subsetting') setSubsetting(false)
+      if (pane === 'variable') setInstantiateVf(false)
+      await sleep(CONTROL_PAUSE_MS)
+      if (runId !== demoRunId) return false
+
+      if (pane === 'css' && cssFamilyToggle) {
+        // Toggle on → font-family row swaps static text for an input field.
+        if (!(await movePointerTo(cssFamilyToggle, runId))) return false
+        if (!(await pointerPress(runId))) return false
+        setCssCustomFamily(true, '', { focused: false })
+        await sleep(CONTROL_PAUSE_MS)
+        if (runId !== demoRunId) return false
+
+        if (cssFamilyInput) {
+          if (!(await movePointerTo(cssFamilyInput, runId))) return false
+          if (!(await pointerPress(runId))) return false
+          if (!(await typeCssFamily('foo', runId))) return false
+        }
+        if (cssFamilyApply) {
+          if (!(await movePointerTo(cssFamilyApply, runId))) return false
+          if (!(await pointerPress(runId))) return false
+        }
+        setCssCustomFamily(true, 'foo')
+        await sleep(CONTROL_PAUSE_MS)
+        if (runId !== demoRunId) return false
+
+        if (!(await movePointerTo(cssFamilyToggle, runId))) return false
+        if (!(await pointerPress(runId))) return false
+        setCssCustomFamily(false)
+        await sleep(CONTROL_PAUSE_MS)
+        if (runId !== demoRunId) return false
+      }
+
+      if (pane === 'subsetting' && subsetToggle) {
+        // Start off → enable (reveal fields as in screenshot) → disable before next nav.
+        if (!(await movePointerTo(subsetToggle, runId))) return false
+        if (!(await pointerPress(runId))) return false
+        setSubsetting(true)
+        await sleep(CONTROL_PAUSE_MS * 1.6)
+        if (runId !== demoRunId) return false
+
+        if (!(await movePointerTo(subsetToggle, runId))) return false
+        if (!(await pointerPress(runId))) return false
+        setSubsetting(false)
+        await sleep(CONTROL_PAUSE_MS)
+        if (runId !== demoRunId) return false
+      }
+
+      if (pane === 'variable' && vfToggle) {
+        setInstantiateVf(false)
+        await sleep(CONTROL_PAUSE_MS)
+        if (runId !== demoRunId) return false
+
+        if (!(await movePointerTo(vfToggle, runId))) return false
+        if (!(await pointerPress(runId))) return false
+        setInstantiateVf(true)
+        await sleep(CONTROL_PAUSE_MS * 1.6)
+        if (runId !== demoRunId) return false
+
+        if (!(await movePointerTo(vfToggle, runId))) return false
+        if (!(await pointerPress(runId))) return false
+        setInstantiateVf(false)
+        await sleep(CONTROL_PAUSE_MS)
+        if (runId !== demoRunId) return false
+      }
+
+      if (pane === 'presets' && presetTrigger) {
+        setPresetMenu(false)
+        if (!(await movePointerTo(presetTrigger, runId))) return false
+        if (!(await pointerPress(runId))) return false
+        setPresetMenu(true)
+        await sleep(CONTROL_PAUSE_MS * 1.5)
+        if (runId !== demoRunId) return false
+
+        if (!(await pointerPress(runId))) return false
+        setPresetMenu(false)
+        await sleep(CONTROL_PAUSE_MS)
+        if (runId !== demoRunId) return false
+      }
     }
 
     if (!(await movePointerTo(settingsBack, runId))) return false

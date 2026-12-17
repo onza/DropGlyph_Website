@@ -53,22 +53,22 @@ demo:
   chipTtf: TTF
   rows:
     - filename: CutiveMono-Regular.otf
-      result: 4 files
+      result: 4 arquivos
       detail: 'fsType: Instalável'
       previewName: Cutive Mono Regular
-      previewGlyphs: 452 glifos
+      previewGlyphs: 444 glifos
       previewFace: cutive
     - filename: BricolageGrotesque-Regular.ttf
-      result: 4 files
+      result: 4 arquivos
       detail: 'fsType: Instalável'
       previewName: Bricolage Grotesque
-      previewGlyphs: 1,142 glifos
+      previewGlyphs: 513 glifos
       previewFace: bricolage
     - filename: IBMPlexMono-Regular.otf
-      result: 4 files
+      result: 4 arquivos
       detail: 'fsType: Instalável'
       previewName: IBM Plex Mono
-      previewGlyphs: 875 glifos
+      previewGlyphs: 926 glifos
       previewFace: plex
   settings:
     title: Ajustes
@@ -100,3 +100,122 @@ demo:
     name: Fonts Output
     path: /Users/alex/Fonts Output
     choose: Escolher pasta…
+  how:
+    nav:
+      output: Saída
+      css: CSS
+      subsetting: Subsetting
+      variable: Variável
+      presets: Presets
+      hints: Dicas
+    oneCssAllFaces: Um CSS para todos os estilos
+    familyCss: CSS da família
+    jobReport: Escrever relatório do job
+    subsetGlyphs: Subconjunto de glifos
+    addList: Adicionar lista
+    addListChoose: Escolher…
+    addListHint: Listas filtradas aos blocos da fonte de prévia.
+    unicodeRanges: Intervalos Unicode
+    keepChars: Manter caracteres
+    keepCharsPlaceholder: ex. AaAä — cada caractere é mantido
+    unicodeRangeCss: unicode-range no CSS
+    subsettingNote: Intervalos Unicode (listas) ou manter caracteres — não ambos.
+    instantiateVf: Instanciar fontes variáveis
+    instantiateOn: A escolha de estilos aparece ao soltar uma fonte variável.
+    instantiateOff: Desligado, a VF permanece variável — só mudança de formato.
+    vfTitle: Escolher estilos
+    vfLead: Fonte variável — quais estilos estáticos gerar?
+    vfAll: Todos
+    vfNone: Nenhum
+    cssWeights: Pesos CSS 100–900
+    customAxes: Posições de eixos personalizadas
+    vfLeadFlex: "Fonte variável 'RobotoFlex-Variable.ttf' — quais estilos estáticos gerar?"
+    customAxesHint: "Valores de eixo livres como cortes extra — desnecessário na maioria dos fluxos."
+    customAxesAdd: "Adicionar corte"
+    customAxesReset: "Repor eixos"
+    customAxesPreview: "Pré-visualização: posição de eixos personalizada"
+    customAxesCoord: "wght=550 wdth=85 opsz=36"
+    customAxesSummary: "wght 100–1000 · wdth 25–151 · opsz 8–144"
+    customAxesCount: "Posições de eixos personalizadas (2)"
+    cutsExportCustom: "11 cortes serão exportados."
+    cutsExport: 9 estilos serão exportados.
+    vfWaiting: Escolha estilos…
+    convert: Converter
+    glyphSearch: Caractere ou U+0041
+    glyphBlock: Bloco
+    allBlocks: Todos os blocos
+    glyphsUnicode: Glifos com Unicode
+    dropZoneHint: OTF, TTF, WOFF, WOFF2, Type 1, LWFN, dfont e TTC viram WOFF2, WOFF e CSS.
+    previewGlyphsLink: '481 glifos'
+    previewModeSingle: Individual
+    previewModeWaterfall: Cascata
+    featureOpentype: OpenType
+    featureLigatures: Ligaduras
+    featureKerning: Kerning
+    featureCase: Caixa
+    outputFolderName: screenshot-output
+    settingsOutputPath: /Users/onza/Documents/repositories/dropglyph/store/screenshot-output
+    reportSection: Relatório
+    apply: Aplicar
+    cssCustomFamily: Nome font-family próprio
+    cssFamily: font-family
+    cssFamilyFromFile: do arquivo da fonte
+    cssFamilyPlaceholder: ex. Brand Sans
+    cssFontDisplay: font-display
+    cssDisplaySwap: swap
+    cssUrlPrefix: Prefixo de URL
+    cssUrlPlaceholder: /fonts/ ou ../assets/
+    cssApplyHint: Confirme nome e prefixo de URL com Aplicar ou Enter.
+    cssFacePreview: Prévia @font-face
+    cssFaceSample: |-
+      @font-face {
+        font-family: "NomeFonte";
+        src: url("Exemplo.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+    cssFaceSampleCustom: |-
+      @font-face {
+        font-family: "foo";
+        src: url("Exemplo.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+    glyphZoom: Zoom
+    presetsApply: Aplicar
+    presetsSave: Salvar novo…
+    presetsUpdate: Atualizar
+    presetsRename: Renomear…
+    presetsDelete: Excluir
+    presetsNote: Conjuntos nomeados. O último estado também fica salvo.
+    presetWebOnly: Web only
+    presetDesktopWeb: Desktop + Web
+    presetDesktopOnly: Desktop only
+    glyphModalTotal: '440 glifos com Unicode'
+    subsettingNoteLong: >-
+      Intervalos Unicode (listas) ou manter caracteres — não ambos. Vazio: sem restrição. Se a fonte não permite
+      subsetting: confirmação; fsType inalterado.
+    variableNoteLong: >-
+      Desligado: a VF permanece variável — só mudança de formato. Ligado: janela ao soltar.
+    vfLeadNamed: "Fonte variável 'Inter-Variable.ttf' — quais estilos estáticos gerar?"
+    vfNamedInstances: Instâncias nomeadas
+    vfCancel: Cancelar
+    vfPreviewCaption: 'Prévia: Thin'
+    vfPreviewAxis: wght=100
+    jobExpandedFiles:
+      - 03-cutive-mono.woff2
+      - 03-cutive-mono.woff
+      - cutive-mono.css
+    jobsDone:
+      - name: 03-cutive-mono.ttc
+        meta: 'fsType: Instalável · FS type 0x0008'
+        result: 5 arquivos
+        expanded: true
+      - name: 02-cutive-mono.otf
+        meta: 'fsType: Instalável · FS type 0x0008'
+        result: 4 arquivos
+      - name: 01-cutive-mono.ttf
+        meta: 'fsType: Só impressão · FS type 0x0002'
+        result: 4 arquivos

@@ -103,8 +103,16 @@ for (const meta of LOCALES) {
     fail(`[verify] ${meta.id}: missing home features`)
   }
 
-  if (!locale.home?.audiencesHeading || locale.home?.audiences?.length !== 3) {
+  if (locale.home?.audiences?.length !== 3) {
     fail(`[verify] ${meta.id}: expected three home audiences`)
+  }
+
+  if (!locale.home?.howEyebrow || !locale.home?.howTitle || !locale.home?.howRows?.length) {
+    fail(`[verify] ${meta.id}: incomplete how section`)
+  }
+
+  if (locale.home.howRows.some((row) => !row.tag || !row.title || !row.body || !row.visual)) {
+    fail(`[verify] ${meta.id}: how rows missing fields`)
   }
 
   if (!locale.demo?.rows?.length) {
@@ -155,6 +163,9 @@ for (const meta of LOCALES) {
     if (label === 'home') {
       if (!html.includes('app-window')) {
         fail(`[verify] ${meta.id}/${label}: app demo missing`)
+      }
+      if (!html.includes("id='how'") && !html.includes('id="how"')) {
+        fail(`[verify] ${meta.id}/${label}: how section missing`)
       }
       if (!html.includes('#download')) {
         fail(`[verify] ${meta.id}/${label}: download anchor missing`)

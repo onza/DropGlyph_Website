@@ -56,19 +56,19 @@ demo:
       result: 4 files
       detail: 'fsType: Installable'
       previewName: Cutive Mono Regular
-      previewGlyphs: 452 glyphs
+      previewGlyphs: 444 glyphs
       previewFace: cutive
     - filename: BricolageGrotesque-Regular.ttf
       result: 4 files
       detail: 'fsType: Installable'
       previewName: Bricolage Grotesque
-      previewGlyphs: 1,142 glyphs
+      previewGlyphs: 513 glyphs
       previewFace: bricolage
     - filename: IBMPlexMono-Regular.otf
       result: 4 files
       detail: 'fsType: Installable'
       previewName: IBM Plex Mono
-      previewGlyphs: 875 glyphs
+      previewGlyphs: 926 glyphs
       previewFace: plex
   settings:
     title: Settings
@@ -100,3 +100,122 @@ demo:
     name: Fonts Output
     path: /Users/alex/Fonts Output
     choose: Choose folder…
+  how:
+    nav:
+      output: Output
+      css: CSS
+      subsetting: Subsetting
+      variable: Variable
+      presets: Presets
+      hints: Tips
+    oneCssAllFaces: One CSS for all styles
+    familyCss: Family CSS
+    jobReport: Write job report
+    subsetGlyphs: Subset glyphs
+    addList: Add list
+    addListChoose: Choose…
+    addListHint: Lists filtered to blocks in the preview font.
+    unicodeRanges: Unicode ranges
+    keepChars: Keep characters
+    keepCharsPlaceholder: e.g. AaAä — each character is kept
+    unicodeRangeCss: unicode-range in CSS
+    subsettingNote: Either Unicode ranges (lists) or keep characters — not both.
+    instantiateVf: Instantiate variable fonts
+    instantiateOn: Style picker appears when you drop a variable font.
+    instantiateOff: When off, the variable font stays variable — format change only.
+    vfTitle: Choose styles
+    vfLead: Variable font — which static styles should be generated?
+    vfAll: All
+    vfNone: None
+    cssWeights: CSS weights 100–900
+    customAxes: Custom axis positions
+    vfLeadFlex: "Variable font 'RobotoFlex-Variable.ttf' — which static styles should be generated?"
+    customAxesHint: "Free axis values as extra cuts — not needed for most workflows."
+    customAxesAdd: "Add cut"
+    customAxesReset: "Reset axes"
+    customAxesPreview: "Preview: custom axis position"
+    customAxesCoord: "wght=550 wdth=85 opsz=36"
+    customAxesSummary: "wght 100–1000 · wdth 25–151 · opsz 8–144"
+    customAxesCount: "Custom axis positions (2)"
+    cutsExportCustom: "11 cuts will be exported."
+    cutsExport: 9 styles will be exported.
+    vfWaiting: Choose styles…
+    convert: Convert
+    glyphSearch: Character or U+0041
+    glyphBlock: Block
+    allBlocks: All blocks
+    glyphsUnicode: Glyphs with Unicode
+    dropZoneHint: OTF, TTF, WOFF, WOFF2, Type 1, LWFN, dfont, and TTC become WOFF2, WOFF, and CSS.
+    previewGlyphsLink: '481 glyphs'
+    previewModeSingle: Single
+    previewModeWaterfall: Waterfall
+    featureOpentype: OpenType
+    featureLigatures: Ligatures
+    featureKerning: Kerning
+    featureCase: Case
+    outputFolderName: screenshot-output
+    settingsOutputPath: /Users/onza/Documents/repositories/dropglyph/store/screenshot-output
+    reportSection: Report
+    apply: Apply
+    cssCustomFamily: Custom font-family name
+    cssFamily: font-family
+    cssFamilyFromFile: from the font file
+    cssFamilyPlaceholder: e.g. Brand Sans
+    cssFontDisplay: font-display
+    cssDisplaySwap: swap
+    cssUrlPrefix: URL prefix
+    cssUrlPlaceholder: /fonts/ or ../assets/
+    cssApplyHint: Confirm name and URL prefix with Apply or Enter.
+    cssFacePreview: '@font-face preview'
+    cssFaceSample: |-
+      @font-face {
+        font-family: "FamilyName";
+        src: url("Example.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+    cssFaceSampleCustom: |-
+      @font-face {
+        font-family: "foo";
+        src: url("Example.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+    glyphZoom: Zoom
+    presetsApply: Apply
+    presetsSave: Save new…
+    presetsUpdate: Update
+    presetsRename: Rename…
+    presetsDelete: Delete
+    presetsNote: Named sets. The last state is also stored separately.
+    presetWebOnly: Web only
+    presetDesktopWeb: Desktop + Web
+    presetDesktopOnly: Desktop only
+    glyphModalTotal: '440 glyphs with Unicode'
+    subsettingNoteLong: >-
+      Either Unicode ranges (lists) or keep characters — not both. Empty: no restriction. If the font disallows
+      subsetting: confirmation; fsType unchanged.
+    variableNoteLong: >-
+      Off: variable font stays variable — format change only, no static styles. On: picker when you drop.
+    vfLeadNamed: "Variable font 'Inter-Variable.ttf' — which static styles should be generated?"
+    vfNamedInstances: Named Instances
+    vfCancel: Cancel
+    vfPreviewCaption: 'Preview: Thin'
+    vfPreviewAxis: wght=100
+    jobExpandedFiles:
+      - 03-cutive-mono.woff2
+      - 03-cutive-mono.woff
+      - cutive-mono.css
+    jobsDone:
+      - name: 03-cutive-mono.ttc
+        meta: 'fsType: Installable · FS type 0x0008'
+        result: 5 files
+        expanded: true
+      - name: 02-cutive-mono.otf
+        meta: 'fsType: Installable · FS type 0x0008'
+        result: 4 files
+      - name: 01-cutive-mono.ttf
+        meta: 'fsType: Print only · FS type 0x0002'
+        result: 4 files

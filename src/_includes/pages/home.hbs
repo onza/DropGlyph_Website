@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{htmlLang}}">
+<html lang="{{htmlLang}}" data-theme="{{site.theme}}">
   <head>
 {{> head}}
   </head>
@@ -22,13 +22,17 @@
               </div>
             </div>
           </div>
+          <div class="hero-visual">
           <div
             class="hero-demo app-window is-intro"
             aria-hidden="true"
             data-queued="{{demo.queued}}"
             data-demo-converting="{{demo.converting}}"
             data-demo-glyphs-total="{{demo.preview.glyphsTotal}}"
+            data-demo-glyphs-unicode="{{demo.how.glyphsUnicode}}"
           >
+            <pre class="visually-hidden" data-demo-css-face-default>{{demo.how.cssFaceSample}}</pre>
+            <pre class="visually-hidden" data-demo-css-face-custom>{{demo.how.cssFaceSampleCustom}}</pre>
             <div class="app-window__clip">
             <div class="demo-drag-stage" data-demo-drag-stage>
               <div class="demo-pointer" hidden></div>
@@ -51,6 +55,15 @@
                     <span class="app-glyph-browser__total" data-demo-glyph-total></span>
                   </div>
                   <span class="app-btn app-btn--small" data-demo-glyph-close>{{demo.preview.glyphClose}}</span>
+                </div>
+                <div class="app-glyph-browser__filters">
+                  <span class="app-glyph-browser__search">{{demo.how.glyphSearch}}</span>
+                  <span class="app-glyph-browser__select">{{demo.how.glyphBlock}}</span>
+                  <span class="app-glyph-browser__select">{{demo.how.allBlocks}}</span>
+                  <div class="app-glyph-browser__zoom">
+                    <span>{{demo.how.glyphZoom}}</span>
+                    <span class="app-glyph-browser__zoom-track" aria-hidden="true"></span>
+                  </div>
                 </div>
                 <div class="app-glyph-browser__grid" data-demo-glyph-grid></div>
               </div>
@@ -106,7 +119,7 @@
                         <span class="app-preview__sizeunit">pt</span>
                       </span>
                     </div>
-                    <div class="app-preview__specimen" data-demo-preview-specimen data-face="cutive">{{demo.preview.specimen}}</div>
+                    <div class="app-preview__specimen" data-demo-preview-specimen data-face="{{demoGlyphFace}}">{{demo.preview.specimen}}</div>
                   </div>
                 </section>
 
@@ -164,61 +177,177 @@
                   <span class="app-settings__title">{{demo.settings.title}}</span>
                   <span class="app-settings__toolbar-spacer"></span>
                 </div>
-                <div class="settings-content">
-                  <p class="settings-section-label">{{demo.folder.label}}</p>
-                  <div class="settings-group">
-                    <div class="setting-row setting-row--path">
-                      <span class="setting-path">{{demo.folder.path}}</span>
-                      <span class="app-btn app-btn--small">{{demo.folder.choose}}</span>
+                <div class="settings-layout">
+                  <nav class="settings-nav" aria-hidden="true">
+                    <span class="is-active" data-demo-settings-nav="output">{{demo.how.nav.output}}</span>
+                    <span data-demo-settings-nav="css">{{demo.how.nav.css}}</span>
+                    <span data-demo-settings-nav="subsetting">{{demo.how.nav.subsetting}}</span>
+                    <span data-demo-settings-nav="variable">{{demo.how.nav.variable}}</span>
+                    <span data-demo-settings-nav="presets">{{demo.how.nav.presets}}</span>
+                    <span data-demo-settings-nav="hints">{{demo.how.nav.hints}}</span>
+                  </nav>
+                  <div class="settings-content">
+                    <div class="settings-pane is-active" data-demo-settings-pane="output">
+                      <p class="settings-section-label">{{demo.chipWebfonts}}</p>
+                      <div class="settings-group">
+                        <div class="setting-row">
+                          <span class="setting-label">{{demo.settings.webfonts}}</span>
+                          <span class="demo-toggle is-on" data-demo-control="toggle" data-demo-toggle="webfonts"><span class="demo-toggle__track"></span></span>
+                        </div>
+                        <div class="setting-row">
+                          <span class="setting-label">WOFF2</span>
+                          <span class="setting-static">{{demo.settings.alwaysOn}}</span>
+                        </div>
+                        <div class="setting-row">
+                          <span class="setting-label">WOFF</span>
+                          <span class="demo-toggle is-on" data-demo-control="toggle" data-demo-toggle="woff"><span class="demo-toggle__track"></span></span>
+                        </div>
+                        <div class="setting-row">
+                          <span class="setting-label">{{demo.settings.css}}</span>
+                          <span class="demo-toggle is-on" data-demo-control="toggle" data-demo-toggle="css"><span class="demo-toggle__track"></span></span>
+                        </div>
+                        <div class="setting-row">
+                          <span class="setting-label">{{demo.how.oneCssAllFaces}}</span>
+                          <span class="demo-toggle is-on" data-demo-control="toggle" data-demo-toggle="one-css"><span class="demo-toggle__track"></span></span>
+                        </div>
+                        <div class="setting-row">
+                          <span class="setting-label">{{demo.settings.copyOriginal}}</span>
+                          <span class="demo-toggle is-on" data-demo-control="toggle" data-demo-toggle="copy-original"><span class="demo-toggle__track"></span></span>
+                        </div>
+                      </div>
+                      <p class="settings-section-label">{{demo.settings.desktop}}</p>
+                      <div class="settings-group">
+                        <div class="setting-row">
+                          <span class="setting-label">{{demo.settings.emitOtf}}</span>
+                          <span class="demo-toggle" data-demo-control="toggle" data-demo-toggle="emit-otf"><span class="demo-toggle__track"></span></span>
+                        </div>
+                        <div class="setting-row">
+                          <span class="setting-label">{{demo.settings.emitTtf}}</span>
+                          <span class="demo-toggle" data-demo-control="toggle" data-demo-toggle="emit-ttf"><span class="demo-toggle__track"></span></span>
+                        </div>
+                      </div>
+                      <p class="settings-section-label">{{demo.folder.label}}</p>
+                      <div class="settings-group">
+                        <div class="setting-row setting-row--path">
+                          <span class="setting-path">{{demo.how.settingsOutputPath}}</span>
+                          <span class="app-btn app-btn--small">{{demo.folder.choose}}</span>
+                        </div>
+                      </div>
+                      <p class="settings-section-label">{{demo.how.reportSection}}</p>
+                      <div class="settings-group">
+                        <div class="setting-row">
+                          <span class="setting-label">{{demo.how.jobReport}}</span>
+                          <span class="demo-toggle" data-demo-control="toggle" data-demo-toggle="job-report"><span class="demo-toggle__track"></span></span>
+                        </div>
+                      </div>
                     </div>
-                  </div>
 
-                  <p class="settings-section-label">{{demo.chipWebfonts}}</p>
-                  <div class="settings-group">
-                    <div class="setting-row">
-                      <span class="setting-label">{{demo.settings.webfonts}}</span>
-                      <span class="demo-toggle is-on" data-demo-control="toggle" data-demo-toggle="webfonts"><span class="demo-toggle__track"></span></span>
+                    <div class="settings-pane" data-demo-settings-pane="css" hidden>
+                      <div class="settings-group">
+                        <div class="setting-row">
+                          <span class="setting-label">{{demo.how.cssCustomFamily}}</span>
+                          <span class="demo-toggle" data-demo-control="toggle" data-demo-toggle="css-family" data-demo-css-family-toggle><span class="demo-toggle__track"></span></span>
+                        </div>
+                        <div class="setting-row" data-demo-css-family-row>
+                          <span class="setting-label">{{demo.how.cssFamily}}</span>
+                          <span class="setting-static" data-demo-css-family-from-file>{{demo.how.cssFamilyFromFile}}</span>
+                          <span class="setting-inline" data-demo-css-family-custom hidden>
+                            <span class="setting-field setting-field--input" data-demo-css-family-input>
+                              <span data-demo-css-family-value></span><span class="setting-caret" data-demo-css-family-caret hidden></span>
+                            </span>
+                            <span class="app-btn app-btn--small" data-demo-css-family-apply>{{demo.how.apply}}</span>
+                          </span>
+                        </div>
+                        <div class="setting-row">
+                          <span class="setting-label">{{demo.how.cssFontDisplay}}</span>
+                          <span class="setting-choose">{{demo.how.cssDisplaySwap}}</span>
+                        </div>
+                        <div class="setting-row">
+                          <span class="setting-label">{{demo.how.cssUrlPrefix}}</span>
+                          <span class="setting-inline">
+                            <span class="setting-field">{{demo.how.cssUrlPlaceholder}}</span>
+                            <span class="app-btn app-btn--small">{{demo.how.apply}}</span>
+                          </span>
+                        </div>
+                      </div>
+                      <p class="settings-hint">{{demo.how.cssApplyHint}}</p>
+                      <p class="settings-section-label">{{demo.how.cssFacePreview}}</p>
+                      <div class="settings-group">
+                        <pre class="settings-css-preview" data-demo-css-preview>{{demo.how.cssFaceSample}}</pre>
+                      </div>
                     </div>
-                    <div class="setting-row">
-                      <span class="setting-label">WOFF2</span>
-                      <span class="setting-static">{{demo.settings.alwaysOn}}</span>
-                    </div>
-                    <div class="setting-row">
-                      <span class="setting-label">WOFF</span>
-                      <span class="demo-toggle is-on" data-demo-control="toggle" data-demo-toggle="woff"><span class="demo-toggle__track"></span></span>
-                    </div>
-                    <div class="setting-row">
-                      <span class="setting-label">{{demo.settings.css}}</span>
-                      <span class="demo-toggle is-on" data-demo-control="toggle" data-demo-toggle="css"><span class="demo-toggle__track"></span></span>
-                    </div>
-                    <div class="setting-row">
-                      <span class="setting-label">{{demo.settings.copyOriginal}}</span>
-                      <span class="demo-toggle is-on" data-demo-control="toggle" data-demo-toggle="copy-original"><span class="demo-toggle__track"></span></span>
-                    </div>
-                  </div>
 
-                  <p class="settings-section-label">{{demo.settings.desktop}}</p>
-                  <div class="settings-group">
-                    <div class="setting-row">
-                      <span class="setting-label">{{demo.settings.emitOtf}}</span>
-                      <span class="demo-toggle" data-demo-control="toggle" data-demo-toggle="emit-otf"><span class="demo-toggle__track"></span></span>
+                    <div class="settings-pane" data-demo-settings-pane="subsetting" hidden>
+                      <div class="settings-group">
+                        <div class="setting-row">
+                          <span class="setting-label">{{demo.how.subsetGlyphs}}</span>
+                          <span class="demo-toggle" data-demo-control="toggle" data-demo-toggle="subset" data-demo-subset-toggle><span class="demo-toggle__track"></span></span>
+                        </div>
+                        <div data-demo-subset-details hidden>
+                          <div class="setting-row setting-row--with-hint">
+                            <span class="setting-label">{{demo.how.addList}}</span>
+                            <span class="setting-choose">{{demo.how.addListChoose}}</span>
+                            <p class="settings-hint settings-hint--inset">{{demo.how.addListHint}}</p>
+                          </div>
+                          <div class="setting-row">
+                            <span class="setting-label">{{demo.how.unicodeRanges}}</span>
+                            <span class="setting-field">U+0000-007F</span>
+                          </div>
+                          <div class="setting-row">
+                            <span class="setting-label">{{demo.how.keepChars}}</span>
+                            <span class="setting-field setting-field--muted">{{demo.how.keepCharsPlaceholder}}</span>
+                          </div>
+                          <div class="setting-row">
+                            <span class="setting-label">{{demo.how.unicodeRangeCss}}</span>
+                            <span class="demo-toggle is-on" data-demo-control="toggle" data-demo-toggle="unicode-range"><span class="demo-toggle__track"></span></span>
+                          </div>
+                        </div>
+                      </div>
+                      <p class="settings-hint" data-demo-subset-hint hidden>{{demo.how.subsettingNoteLong}}</p>
                     </div>
-                    <div class="setting-row">
-                      <span class="setting-label">{{demo.settings.emitTtf}}</span>
-                      <span class="demo-toggle" data-demo-control="toggle" data-demo-toggle="emit-ttf"><span class="demo-toggle__track"></span></span>
-                    </div>
-                  </div>
 
-                  <div class="settings-group settings-group--disclosure">
-                    <div class="setting-row">
-                      <span class="setting-label">{{demo.settings.hints}}</span>
-                      <span class="settings-chevron" aria-hidden="true">›</span>
+                    <div class="settings-pane" data-demo-settings-pane="variable" hidden>
+                      <div class="settings-group">
+                        <div class="setting-row setting-row--with-hint">
+                          <span class="setting-label">{{demo.how.instantiateVf}}</span>
+                          <span class="demo-toggle" data-demo-control="toggle" data-demo-toggle="instantiate-vf" data-demo-vf-toggle><span class="demo-toggle__track"></span></span>
+                          <p class="settings-hint settings-hint--inset" data-demo-vf-hint-on hidden>{{demo.how.instantiateOn}}</p>
+                          <p class="settings-hint settings-hint--inset" data-demo-vf-hint-off>{{demo.how.instantiateOff}}</p>
+                        </div>
+                      </div>
+                      <p class="settings-hint settings-hint--pane">{{demo.how.variableNoteLong}}</p>
                     </div>
+
+                    <div class="settings-pane" data-demo-settings-pane="presets" hidden>
+                      <div class="settings-group">
+                        <div class="setting-row">
+                          <span class="setting-label">{{demo.how.presetsApply}}</span>
+                          <span class="setting-choose-wrap" data-demo-preset-choose>
+                            <span class="setting-choose" data-demo-preset-trigger>{{demo.how.addListChoose}}</span>
+                            <div class="settings-menu" data-demo-preset-menu hidden>
+                              <span class="settings-menu__item is-checked">{{demo.how.addListChoose}}</span>
+                              <span class="settings-menu__item">{{demo.how.presetWebOnly}}</span>
+                              <span class="settings-menu__item">{{demo.how.presetDesktopWeb}}</span>
+                              <span class="settings-menu__item">{{demo.how.presetDesktopOnly}}</span>
+                            </div>
+                          </span>
+                        </div>
+                        <div class="settings-preset-actions">
+                          <span class="app-btn app-btn--small">{{demo.how.presetsSave}}</span>
+                          <span class="app-btn app-btn--small is-disabled">{{demo.how.presetsUpdate}}</span>
+                          <span class="app-btn app-btn--small is-disabled">{{demo.how.presetsRename}}</span>
+                          <span class="app-btn app-btn--small is-disabled">{{demo.how.presetsDelete}}</span>
+                        </div>
+                      </div>
+                      <p class="settings-hint settings-hint--pane">{{demo.how.presetsNote}}</p>
+                    </div>
+
                   </div>
                 </div>
               </div>
             </div>
             </div>
+          </div>
           </div>
         </div>
       </section>
@@ -226,10 +355,7 @@
         <div class="pitch-copy">
           {{{home.pitchHtml}}}
         </div>
-      </section>
-      {{#if home.audiences.length}}
-      <section class="section audience-section">
-        <h2>{{home.audiencesHeading}}</h2>
+        {{#if home.audiences.length}}
         <ul class="audience-list">
           {{#each home.audiences}}
           <li class="audience-tile">
@@ -239,8 +365,8 @@
           </li>
           {{/each}}
         </ul>
+        {{/if}}
       </section>
-      {{/if}}
       <section class="section list-section">
         <h2>{{home.whyHeading}}</h2>
         <div class="tile-grid">
@@ -261,6 +387,7 @@
           </ul>
         </div>
       </section>
+{{> how}}
       <section id="download" class="section download">
         <h2>{{t.getIt}}</h2>
         <p>{{t.downloadIntro}}</p>

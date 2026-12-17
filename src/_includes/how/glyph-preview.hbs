@@ -1,0 +1,40 @@
+<div class='app-window how-app how-app--scene' aria-hidden='true'>
+  <div class='app-window__clip'>
+    {{> how/titlebar}}
+    <div class='app-window__body'>
+      <div class='how-scene-backdrop' aria-hidden='true'>
+        <div class='app-settings'>
+          <div class='app-settings__toolbar'>
+            <span class='app-settings__title'>{{demo.settings.title}}</span>
+          </div>
+          {{> how/settings-nav}}
+        </div>
+      </div>
+      <div class='how-glyph-sheet'>
+        <div class='how-glyph-sheet__toolbar'>
+          <div class='how-glyph-sheet__meta'>
+            {{#each demo.rows}}{{#if @first}}
+            <strong>{{previewName}}</strong>
+            {{/if}}{{/each}}
+            <span>{{demo.how.glyphModalTotal}}</span>
+          </div>
+          <span class='app-btn app-btn--small'>{{demo.preview.glyphClose}}</span>
+        </div>
+        <div class='how-glyph-filters'>
+          <span>{{demo.how.glyphSearch}}</span>
+          <span>{{demo.how.glyphBlock}}</span>
+          <span>{{demo.how.allBlocks}}</span>
+          <div class='how-glyph-zoom'>
+            <span>{{demo.how.glyphZoom}}</span>
+            <span aria-hidden='true'></span>
+          </div>
+        </div>
+        <div class='how-glyph-grid' data-face='{{demoGlyphFace}}' aria-hidden='true'>
+          {{#each demoGlyphCells}}
+          <span class='how-glyph-cell' data-face='{{../demoGlyphFace}}'>{{ch}}<small>{{code}}</small></span>
+          {{/each}}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -160,7 +160,7 @@
               "previewGlyphs": { "type": "string" },
               "previewFace": {
                 "type": "string",
-                "enum": ["cutive", "plex", "bricolage"]
+                "enum": ["cutive", "plex", "bricolage", "jp"]
               }
             }
           }

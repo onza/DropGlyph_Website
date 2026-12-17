@@ -50,23 +50,23 @@ demo:
   chipOtf: OTF
   chipTtf: TTF
   rows:
-    - filename: CutiveMono-Regular.otf
-      result: 4 files
+    - filename: IBMPlexSansJP-Regular.otf
+      result: 4ファイル
       detail: 'fsType: インストール可'
-      previewName: Cutive Mono Regular
-      previewGlyphs: 452 グリフ
-      previewFace: cutive
+      previewName: IBM Plex Sans JP Regular
+      previewGlyphs: 509 グリフ
+      previewFace: jp
     - filename: BricolageGrotesque-Regular.ttf
-      result: 4 files
+      result: 4ファイル
       detail: 'fsType: インストール可'
       previewName: Bricolage Grotesque
-      previewGlyphs: 1,142 グリフ
+      previewGlyphs: 513 グリフ
       previewFace: bricolage
     - filename: IBMPlexMono-Regular.otf
-      result: 4 files
+      result: 4ファイル
       detail: 'fsType: インストール可'
       previewName: IBM Plex Mono
-      previewGlyphs: 875 グリフ
+      previewGlyphs: 926 グリフ
       previewFace: plex
   settings:
     title: 設定
@@ -98,3 +98,121 @@ demo:
     name: Fonts Output
     path: /Users/alex/Fonts Output
     choose: フォルダを選択…
+  how:
+    nav:
+      output: 出力
+      css: CSS
+      subsetting: サブセット
+      variable: バリアブル
+      presets: プリセット
+      hints: ヒント
+    oneCssAllFaces: 全スタイル共通の1つのCSS
+    familyCss: ファミリーCSS
+    jobReport: ジョブレポートを書く
+    subsetGlyphs: グリフをサブセット
+    addList: リストを追加
+    addListChoose: 選択…
+    addListHint: プレビューフォントのブロックに絞ったリスト。
+    unicodeRanges: Unicode範囲
+    keepChars: 文字を保持
+    keepCharsPlaceholder: 例 AaAä — 各文字を保持
+    unicodeRangeCss: CSSのunicode-range
+    subsettingNote: Unicode範囲（リスト）か文字保持のどちらか一方。
+    instantiateVf: バリアブルフォントをインスタンス化
+    instantiateOn: バリアブルフォントをドロップするとスタイル選択が表示されます。
+    instantiateOff: オフのときVFは可変のまま — 形式変更のみ。
+    vfTitle: スタイルを選択
+    vfLead: バリアブルフォント — どのスタティックスタイルを生成しますか？
+    vfAll: すべて
+    vfNone: なし
+    cssWeights: CSSウェイト 100–900
+    customAxes: カスタム軸位置
+    vfLeadFlex: "バリアブルフォント 'RobotoFlex-Variable.ttf' — どのスタティックスタイルを生成しますか？"
+    customAxesHint: "自由な軸値を追加のスタイルとして — 多くの場合は不要です。"
+    customAxesAdd: "スタイルを追加"
+    customAxesReset: "軸をリセット"
+    customAxesPreview: "プレビュー: カスタム軸位置"
+    customAxesCoord: "wght=550 wdth=85 opsz=36"
+    customAxesSummary: "wght 100–1000 · wdth 25–151 · opsz 8–144"
+    customAxesCount: "カスタム軸位置 (2)"
+    cutsExportCustom: "11スタイルを書き出します。"
+    cutsExport: 9スタイルがエクスポートされます。
+    vfWaiting: スタイルを選択…
+    convert: 変換
+    glyphSearch: 文字または U+0041
+    glyphBlock: ブロック
+    allBlocks: すべてのブロック
+    glyphsUnicode: Unicode付きグリフ
+    dropZoneHint: OTF、TTF、WOFF、WOFF2、Type 1、LWFN、dfont、TTCはWOFF2、WOFF、CSSに変換されます。
+    previewGlyphsLink: '481グリフ'
+    previewModeSingle: 単体
+    previewModeWaterfall: ウォーターフォール
+    featureOpentype: OpenType
+    featureLigatures: リガチャ
+    featureKerning: カーニング
+    featureCase: ケース
+    outputFolderName: screenshot-output
+    settingsOutputPath: /Users/onza/Documents/repositories/dropglyph/store/screenshot-output
+    reportSection: レポート
+    apply: 適用
+    cssCustomFamily: 独自の font-family 名
+    cssFamily: font-family
+    cssFamilyFromFile: フォントファイルから
+    cssFamilyPlaceholder: 例 Brand Sans
+    cssFontDisplay: font-display
+    cssDisplaySwap: swap
+    cssUrlPrefix: URLプレフィックス
+    cssUrlPlaceholder: /fonts/ または ../assets/
+    cssApplyHint: 名前とURLプレフィックスは適用またはEnterで確定。
+    cssFacePreview: '@font-face プレビュー'
+    cssFaceSample: |-
+      @font-face {
+        font-family: "FamilyName";
+        src: url("Example.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+    cssFaceSampleCustom: |-
+      @font-face {
+        font-family: "foo";
+        src: url("Example.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+    glyphZoom: ズーム
+    presetsApply: 適用
+    presetsSave: 新規保存…
+    presetsUpdate: 更新
+    presetsRename: 名前を変更…
+    presetsDelete: 削除
+    presetsNote: 名前付きセット。最後の状態も別に保存されます。
+    presetWebOnly: Web only
+    presetDesktopWeb: Desktop + Web
+    presetDesktopOnly: Desktop only
+    glyphModalTotal: '440グリフ（Unicode付き）'
+    subsettingNoteLong: >-
+      Unicode範囲（リスト）か文字保持のどちらか一方。空欄：制限なし。フォントがサブセット不可の場合：確認；fsTypeは変更しません。
+    variableNoteLong: >-
+      オフ：VFは可変のまま — 形式変更のみ。オン：ドロップ時に選択ウィンドウ。
+    vfLeadNamed: "バリアブルフォント 'Inter-Variable.ttf' — どのスタティックスタイルを生成しますか？"
+    vfNamedInstances: 名前付きインスタンス
+    vfCancel: キャンセル
+    vfPreviewCaption: 'プレビュー: Thin'
+    vfPreviewAxis: wght=100
+    jobExpandedFiles:
+      - 03-ibm-plex-sans-jp.woff2
+      - 03-ibm-plex-sans-jp.woff
+      - ibm-plex-sans-jp.css
+    jobsDone:
+      - name: 03-ibm-plex-sans-jp.ttc
+        meta: 'fsType: インストール可 · FS type 0x0008'
+        result: 5ファイル
+        expanded: true
+      - name: 02-ibm-plex-sans-jp.otf
+        meta: 'fsType: インストール可 · FS type 0x0008'
+        result: 4ファイル
+      - name: 01-ibm-plex-sans-jp.ttf
+        meta: 'fsType: 印刷のみ · FS type 0x0002'
+        result: 4ファイル

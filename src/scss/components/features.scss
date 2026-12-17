@@ -3,13 +3,6 @@
 // @Email:  info@websites-graphix.com
 //
 
-.list-section {
-  h2 {
-    width: 100%;
-    margin-bottom: 2.5rem;
-    text-align: center;
-  }
-}
 .tile-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -38,9 +31,8 @@
     letter-spacing: var(--tracking-wide);
     margin-bottom: 0.25rem;
     max-width: 100%;
-    overflow-wrap: anywhere;
-    word-break: break-all;
-    hyphens: auto;
+    overflow-wrap: break-word;
+    hyphens: manual;
   }
   p {
     font-size: var(--size-body);

@@ -1,0 +1,73 @@
+<div class='app-window how-app how-app--scene' aria-hidden='true'>
+  <div class='app-window__clip'>
+    {{> how/titlebar}}
+    <div class='app-window__body'>
+      <div class='how-scene-backdrop' aria-hidden='true'>
+        <div class='app-main'>
+          <div class='app-toolbar'>
+            <span class='app-toolbar__spacer'></span>
+            <span class='app-link'>{{t.settingsHeading}}</span>
+          </div>
+          <section class='app-jobs'>
+            <div class='demo-row active'>
+              <span class='demo-row__icon' aria-hidden='true'><span class='demo-row__spinner'></span></span>
+              <div class='demo-row__body'>
+                <span class='demo-row__name'>Inter-Variable.ttf</span>
+                <span class='demo-to'>{{demo.how.vfWaiting}}</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class='how-vf-overlay'>
+        <div class='how-vf-modal'>
+          <h3>{{demo.how.vfTitle}}</h3>
+          <p class='how-vf-modal__lead'>{{demo.how.vfLeadNamed}}</p>
+          <div class='how-vf-preview-bar'>
+            <span class='app-preview__field'>{{demo.preview.specimen}}</span>
+            <span class='app-btn app-btn--small'>{{demo.preview.reset}}</span>
+            <span class='app-preview__sizebox'>
+              <span class='app-preview__sizeval'>22</span>
+              <span class='app-preview__sizeunit'>pt</span>
+            </span>
+          </div>
+          <div class='how-vf-preview-box' aria-hidden='true'>
+            Victor jagt zwölf Boxkämpfer quer über den großen Sylter Deich.
+            <p class='how-vf-preview-box__meta'>
+              <span>{{demo.how.vfPreviewCaption}}</span>
+              <span>{{demo.how.vfPreviewAxis}}</span>
+            </p>
+          </div>
+          <p class='settings-section-label'>{{demo.how.vfNamedInstances}}</p>
+          <ul class='how-vf-checklist' aria-hidden='true'>
+            <li>Thin</li>
+            <li>ExtraLight</li>
+            <li>Light</li>
+            <li>Regular</li>
+            <li>Medium</li>
+            <li>SemiBold</li>
+            <li>Bold</li>
+            <li>ExtraBold</li>
+            <li>Black</li>
+          </ul>
+          <div class='how-vf-actions'>
+            <span class='app-btn app-btn--small'>{{demo.how.vfAll}}</span>
+            <span class='app-btn app-btn--small'>{{demo.how.vfNone}}</span>
+          </div>
+          <div class='setting-row'>
+            <span class='setting-label'>{{demo.how.cssWeights}}</span>
+            <span class='demo-toggle'><span class='demo-toggle__track'></span></span>
+          </div>
+          <p class='how-vf-disclosure'>&rsaquo; {{demo.how.customAxes}}</p>
+          <h4 class='how-vf-foot'>
+            <span>{{demo.how.cutsExport}}</span>
+            <span class='how-vf-foot__actions'>
+              <span class='app-btn app-btn--small is-ghost'>{{demo.how.vfCancel}}</span>
+              <span class='app-btn app-btn--small is-primary'>{{demo.how.convert}}</span>
+            </span>
+          </h4>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

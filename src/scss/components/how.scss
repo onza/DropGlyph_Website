@@ -1,0 +1,95 @@
+//
+// @Author: Martin Farkas
+// @Email:  info@websites-graphix.com
+//
+
+.how {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: visible;
+
+  .how-intro {
+    max-width: none;
+    text-align: center;
+    align-self: stretch;
+
+    .hero-tag {
+      margin: 0 0 0.75rem;
+    }
+  }
+}
+.how-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: center;
+  overflow: visible;
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+  & + & {
+    margin-top: clamp(4rem, 8vw, 6.5rem);
+  }
+  @media (min-width: 56.25rem) {
+    grid-template-columns: minmax(0, 1fr) var(--hero-demo-inset);
+    gap: 3.5rem;
+
+    &--flip {
+      grid-template-columns: var(--hero-demo-inset) minmax(0, 1fr);
+    }
+
+    &--flip .how-copy {
+      order: 2;
+    }
+
+    &--flip .how-visual {
+      order: 1;
+    }
+  }
+}
+.js .how-row {
+  opacity: 0;
+  transform: translateY(1.5rem);
+}
+.how-row.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.how-copy {
+  position: relative;
+  z-index: 1;
+
+  h3 {
+    font-size: var(--size-h3);
+    font-weight: 700;
+    letter-spacing: var(--tracking);
+    margin: 0 0 0.75rem;
+  }
+  > p:not(.hero-tag) {
+    font-size: var(--size-body-lg);
+    color: var(--muted);
+    line-height: 1.65;
+    margin: 0;
+  }
+}
+.how-visual {
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+
+  @media (min-width: 56.25rem) {
+    justify-self: stretch;
+    width: 100%;
+    max-width: none;
+    margin-right: 0;
+  }
+}
+
+.how-row--flip .how-visual {
+  @media (min-width: 56.25rem) {
+    justify-self: stretch;
+    margin-right: 0;
+    margin-left: 0;
+  }
+}

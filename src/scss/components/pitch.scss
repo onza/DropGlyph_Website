@@ -8,17 +8,15 @@
     width: 100%;
     text-align: center;
 
-    h2 {
-      width: 100%;
-      margin-bottom: 1.25rem;
-      max-width: none;
-    }
-
     p {
       max-width: 60rem;
       margin-inline: auto;
       font-size: var(--size-body-lg);
       line-height: 1.65;
     }
+  }
+
+  .audience-list {
+    margin-top: clamp(2rem, 4vw, 2.75rem);
   }
 }

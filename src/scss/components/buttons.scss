@@ -43,7 +43,7 @@
 }
 .btn--soon {
   background: var(--accent);
-  color: hsl(42 40% 8%);
+  color: var(--accent-ink);
 
   &:disabled,
   &[aria-disabled='true'] {

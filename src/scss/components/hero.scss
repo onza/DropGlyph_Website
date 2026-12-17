@@ -4,16 +4,23 @@
 //
 
 .hero {
+  overflow: visible;
+
   .hero-stage {
     display: grid;
     grid-template-columns: 1fr;
     align-items: center;
+    position: relative;
+    overflow: visible;
+
     @media (min-width: 960px) {
-      grid-template-columns: minmax(0, 1fr) 480px;
-      column-gap: clamp(2rem, 4vw, 3.5rem);
+      grid-template-columns: minmax(0, 1fr) var(--hero-demo-inset);
+      column-gap: clamp(2rem, 4vw, 4rem);
     }
   }
   .hero-copy {
+    position: relative;
+    z-index: 1;
     container-type: inline-size;
     min-width: 0;
     display: flex;
@@ -76,20 +83,41 @@
       margin-inline: 0;
     }
   }
-  .hero-demo {
-    justify-self: center;
+  .hero-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
     margin-top: 2.5rem;
+
+    @media (min-width: 960px) {
+      justify-self: stretch;
+      align-items: stretch;
+      width: 100%;
+      max-width: none;
+      margin-top: 0;
+      margin-right: 0;
+      overflow: visible;
+    }
+  }
+
+  .hero-demo {
     min-width: 0;
     max-width: 100%;
+    margin-inline: auto;
+
     &.app-window {
-      width: min(480px, 100%);
+      width: min(100%, var(--hero-demo-width));
       overflow: hidden;
     }
+
     @media (min-width: 960px) {
-      justify-self: end;
-      margin-top: 0;
+      width: 100%;
+      margin-inline: 0;
+
       &.app-window {
-        width: 480px;
+        width: 100%;
+        max-width: none;
       }
     }
   }

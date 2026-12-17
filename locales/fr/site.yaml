@@ -53,22 +53,22 @@ demo:
   chipTtf: TTF
   rows:
     - filename: CutiveMono-Regular.otf
-      result: 4 files
+      result: 4 fichiers
       detail: 'fsType: Installable'
       previewName: Cutive Mono Regular
-      previewGlyphs: 452 glyphes
+      previewGlyphs: 444 glyphes
       previewFace: cutive
     - filename: BricolageGrotesque-Regular.ttf
-      result: 4 files
+      result: 4 fichiers
       detail: 'fsType: Installable'
       previewName: Bricolage Grotesque
-      previewGlyphs: 1,142 glyphes
+      previewGlyphs: 513 glyphes
       previewFace: bricolage
     - filename: IBMPlexMono-Regular.otf
-      result: 4 files
+      result: 4 fichiers
       detail: 'fsType: Installable'
       previewName: IBM Plex Mono
-      previewGlyphs: 875 glyphes
+      previewGlyphs: 926 glyphes
       previewFace: plex
   settings:
     title: Réglages
@@ -100,3 +100,122 @@ demo:
     name: Fonts Output
     path: /Users/alex/Fonts Output
     choose: Choisir un dossier…
+  how:
+    nav:
+      output: Sortie
+      css: CSS
+      subsetting: Subsetting
+      variable: Variable
+      presets: Presets
+      hints: Infos
+    oneCssAllFaces: Un CSS pour tous les styles
+    familyCss: CSS famille
+    jobReport: Écrire un rapport de job
+    subsetGlyphs: Sous-ensemble de glyphes
+    addList: Ajouter une liste
+    addListChoose: Choisir…
+    addListHint: Listes filtrées aux blocs de la police d’aperçu.
+    unicodeRanges: Plages Unicode
+    keepChars: Conserver des caractères
+    keepCharsPlaceholder: ex. AaAä — chaque caractère est conservé
+    unicodeRangeCss: unicode-range dans le CSS
+    subsettingNote: Plages Unicode (listes) ou caractères conservés — pas les deux.
+    instantiateVf: Instancier les polices variables
+    instantiateOn: Le choix des styles apparaît au dépôt d’une police variable.
+    instantiateOff: Désactivé, la police reste variable — changement de format seulement.
+    vfTitle: Choisir les styles
+    vfLead: Police variable — quels styles statiques générer ?
+    vfAll: Tous
+    vfNone: Aucun
+    cssWeights: Graisses CSS 100–900
+    customAxes: Positions d’axes personnalisées
+    vfLeadFlex: "Police variable 'RobotoFlex-Variable.ttf' — quels styles statiques générer ?"
+    customAxesHint: "Valeurs d’axes libres comme coupes supplémentaires — inutile dans la plupart des cas."
+    customAxesAdd: "Ajouter une coupe"
+    customAxesReset: "Réinitialiser les axes"
+    customAxesPreview: "Aperçu : position d’axes personnalisée"
+    customAxesCoord: "wght=550 wdth=85 opsz=36"
+    customAxesSummary: "wght 100–1000 · wdth 25–151 · opsz 8–144"
+    customAxesCount: "Positions d’axes personnalisées (2)"
+    cutsExportCustom: "11 coupes seront exportées."
+    cutsExport: 9 styles seront exportés.
+    vfWaiting: Choisissez les styles…
+    convert: Convertir
+    glyphSearch: Caractère ou U+0041
+    glyphBlock: Bloc
+    allBlocks: Tous les blocs
+    glyphsUnicode: Glyphes avec Unicode
+    dropZoneHint: OTF, TTF, WOFF, WOFF2, Type 1, LWFN, dfont et TTC deviennent WOFF2, WOFF et CSS.
+    previewGlyphsLink: '481 glyphes'
+    previewModeSingle: Simple
+    previewModeWaterfall: Cascade
+    featureOpentype: OpenType
+    featureLigatures: Ligatures
+    featureKerning: Crénage
+    featureCase: Casse
+    outputFolderName: screenshot-output
+    settingsOutputPath: /Users/onza/Documents/repositories/dropglyph/store/screenshot-output
+    reportSection: Rapport
+    apply: Appliquer
+    cssCustomFamily: Nom font-family personnalisé
+    cssFamily: font-family
+    cssFamilyFromFile: depuis le fichier
+    cssFamilyPlaceholder: ex. Brand Sans
+    cssFontDisplay: font-display
+    cssDisplaySwap: swap
+    cssUrlPrefix: Préfixe d’URL
+    cssUrlPlaceholder: /fonts/ ou ../assets/
+    cssApplyHint: Confirmez le nom et le préfixe d’URL avec Appliquer ou Entrée.
+    cssFacePreview: Aperçu @font-face
+    cssFaceSample: |-
+      @font-face {
+        font-family: "NomPolice";
+        src: url("Exemple.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+    cssFaceSampleCustom: |-
+      @font-face {
+        font-family: "foo";
+        src: url("Exemple.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+    glyphZoom: Zoom
+    presetsApply: Appliquer
+    presetsSave: Enregistrer…
+    presetsUpdate: Mettre à jour
+    presetsRename: Renommer…
+    presetsDelete: Supprimer
+    presetsNote: Jeux nommés. Le dernier état reste aussi enregistré.
+    presetWebOnly: Web only
+    presetDesktopWeb: Desktop + Web
+    presetDesktopOnly: Desktop only
+    glyphModalTotal: '440 glyphes avec Unicode'
+    subsettingNoteLong: >-
+      Plages Unicode (listes) ou caractères conservés — pas les deux. Vide : aucune restriction. Si la police interdit
+      le subsetting : confirmation ; fsType inchangé.
+    variableNoteLong: >-
+      Désactivé : la police reste variable — changement de format seulement. Activé : fenêtre au dépôt.
+    vfLeadNamed: "Police variable 'Inter-Variable.ttf' — quels styles statiques générer ?"
+    vfNamedInstances: Instances nommées
+    vfCancel: Annuler
+    vfPreviewCaption: 'Aperçu : Thin'
+    vfPreviewAxis: wght=100
+    jobExpandedFiles:
+      - 03-cutive-mono.woff2
+      - 03-cutive-mono.woff
+      - cutive-mono.css
+    jobsDone:
+      - name: 03-cutive-mono.ttc
+        meta: 'fsType: Installable · FS type 0x0008'
+        result: 5 fichiers
+        expanded: true
+      - name: 02-cutive-mono.otf
+        meta: 'fsType: Installable · FS type 0x0008'
+        result: 4 fichiers
+      - name: 01-cutive-mono.ttf
+        meta: 'fsType: Impression seule · FS type 0x0002'
+        result: 4 fichiers

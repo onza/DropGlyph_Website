@@ -9,6 +9,7 @@ import {
   privacyPath,
 } from './locales.js'
 import { absUrl } from '../lib/urls.js'
+import { glyphCellsForFace } from '../js/demo-glyphs.js'
 
 const PAGE_KIND = {
   home: { seoKey: 'home', hreflangKind: 'home', indexable: true },
@@ -118,6 +119,11 @@ function buildEntry(meta, locale, kind) {
     entry.demo = locale.demo
     entry.install = locale.install
     entry.jsonLd = homeJsonLd(meta, locale)
+    const face = locale.demo.rows?.[0]?.previewFace ?? 'cutive'
+    const cells = glyphCellsForFace(face)
+    entry.demoGlyphFace = face
+    entry.demoGlyphCells = cells
+    entry.demo.how.glyphModalTotal = `${cells.length} ${locale.demo.how.glyphsUnicode}`
   } else {
     entry.articleHtml = kind === 'legal' ? locale.legalArticle : locale.privacyArticle
   }

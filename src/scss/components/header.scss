@@ -148,7 +148,7 @@
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--bg-2);
-  box-shadow: 0 8px 24px hsl(42 40% 4% / 0.45);
+  box-shadow: var(--panel-shadow);
 }
 .lang-link {
   font-family: var(--mono);

@@ -46,6 +46,14 @@ export function loadHome(id) {
     title: audience.title,
     body: audience.body,
   }))
+  const howRows = (data.howRows ?? []).map((row, index) => ({
+    tag: row.tag,
+    title: row.title,
+    body: row.body,
+    visual: row.visual,
+    flip: index % 2 === 1,
+    visualPartial: `how/${row.visual}`,
+  }))
 
   return {
     heroTag: data.heroTag,
@@ -55,11 +63,13 @@ export function loadHome(id) {
       .map((line) => renderInline(line))
       .join('<br>\n'),
     heroSubHtml: renderMarkdown(String(data.heroSub).trim()),
-    audiencesHeading: data.audiencesHeading,
     audiences,
     whyHeading: data.whyHeading,
     pitchHtml: renderMarkdown(content.trim()),
     features,
+    howEyebrow: data.howEyebrow,
+    howTitle: data.howTitle,
+    howRows,
   }
 }
 

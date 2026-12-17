@@ -56,19 +56,19 @@ demo:
       result: 4 Dateien
       detail: 'fsType: Installierbar'
       previewName: Cutive Mono Regular
-      previewGlyphs: 452 Glyphen
+      previewGlyphs: 444 Glyphen
       previewFace: cutive
     - filename: BricolageGrotesque-Regular.ttf
       result: 4 Dateien
       detail: 'fsType: Installierbar'
       previewName: Bricolage Grotesque
-      previewGlyphs: 1 142 Glyphen
+      previewGlyphs: 513 Glyphen
       previewFace: bricolage
     - filename: IBMPlexMono-Regular.otf
       result: 4 Dateien
       detail: 'fsType: Installierbar'
       previewName: IBM Plex Mono
-      previewGlyphs: 875 Glyphen
+      previewGlyphs: 926 Glyphen
       previewFace: plex
   settings:
     title: Einstellungen
@@ -100,3 +100,123 @@ demo:
     name: Fonts Output
     path: /Users/max/Fonts Output
     choose: Ordner wählen…
+  how:
+    nav:
+      output: Ausgabe
+      css: CSS
+      subsetting: Subsetting
+      variable: Variable
+      presets: Presets
+      hints: Hinweise
+    oneCssAllFaces: Eine CSS für alle Schnitte
+    familyCss: Familien-CSS
+    jobReport: Job-Report schreiben
+    subsetGlyphs: Glyphen subsetten
+    addList: Liste hinzufügen
+    addListChoose: Wählen…
+    addListHint: Listen gefiltert auf Blöcke der Vorschau-Schrift.
+    unicodeRanges: Unicode-Bereiche
+    keepChars: Zeichen behalten
+    keepCharsPlaceholder: z. B. AaÄä — jedes Zeichen wird behalten
+    unicodeRangeCss: unicode-range in CSS
+    subsettingNote: Entweder Unicode-Bereiche (Listen) oder Zeichen behalten — nicht beides.
+    instantiateVf: Variable Fonts instanzieren
+    instantiateOn: Schnittauswahl erscheint beim Drop einer Variable Font.
+    instantiateOff: Ausgeschaltet bleibt die Variable Font variabel — nur Formatwechsel.
+    vfTitle: Schnitte wählen
+    vfLead: Variable Font — welche statischen Schnitte sollen erzeugt werden?
+    vfAll: Alle
+    vfNone: Keine
+    cssWeights: CSS-Weights 100–900
+    customAxes: Eigene Achsenlagen
+    vfLeadFlex: "Variable Font 'RobotoFlex-Variable.ttf' — welche statischen Schnitte sollen erzeugt werden?"
+    customAxesHint: "Freie Achsenwerte als zusätzliche Schnitte — für die meisten Fälle nicht nötig."
+    customAxesAdd: "Schnitt hinzufügen"
+    customAxesReset: "Achsen zurücksetzen"
+    customAxesPreview: "Vorschau: eigene Achsenlage"
+    customAxesCoord: "wght=550 wdth=85 opsz=36"
+    customAxesSummary: "wght 100–1000 · wdth 25–151 · opsz 8–144"
+    customAxesCount: "Eigene Achsenlagen (2)"
+    cutsExportCustom: "11 Schnitte werden exportiert."
+    cutsExport: 9 Schnitte werden exportiert.
+    vfWaiting: Wähle Schnitte…
+    convert: Konvertieren
+    glyphSearch: Zeichen oder U+0041
+    glyphBlock: Block
+    allBlocks: Alle Blöcke
+    glyphsUnicode: Glyphen mit Unicodes
+    dropZoneHint: OTF, TTF, WOFF, WOFF2, Type 1, LWFN, dfont und TTC werden zu WOFF2, WOFF und CSS.
+    previewGlyphsLink: '481 Glyphen'
+    previewModeSingle: Einzeln
+    previewModeWaterfall: Wasserfall
+    featureOpentype: OpenType
+    featureLigatures: Ligaturen
+    featureKerning: Kerning
+    featureCase: Versalsatz
+    outputFolderName: screenshot-output
+    settingsOutputPath: /Users/onza/Documents/repositories/dropglyph/store/screenshot-output
+    reportSection: Report
+    apply: Übernehmen
+    cssCustomFamily: Eigener font-family-Name
+    cssFamily: font-family
+    cssFamilyFromFile: aus der Schriftdatei
+    cssFamilyPlaceholder: z. B. Brand Sans
+    cssFontDisplay: font-display
+    cssDisplaySwap: swap
+    cssUrlPrefix: URL-Präfix
+    cssUrlPlaceholder: /fonts/ oder ../assets/
+    cssApplyHint: Name und URL-Präfix mit Übernehmen oder Enter bestätigen.
+    cssFacePreview: Vorschau @font-face
+    cssFaceSample: |-
+      @font-face {
+        font-family: "Schriftname";
+        src: url("Beispiel.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+    cssFaceSampleCustom: |-
+      @font-face {
+        font-family: "foo";
+        src: url("Beispiel.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+    glyphZoom: Zoom
+    presetsApply: Anwenden
+    presetsSave: Neu speichern…
+    presetsUpdate: Aktualisieren
+    presetsRename: Umbenennen…
+    presetsDelete: Löschen
+    presetsNote: Benannte Sets. Der letzte Stand bleibt zusätzlich gespeichert.
+    presetWebOnly: Web only
+    presetDesktopWeb: Desktop + Web
+    presetDesktopOnly: Desktop only
+    glyphModalTotal: '440 Glyphen mit Unicodes'
+    subsettingNoteLong: >-
+      Entweder Unicode-Bereiche (Listen) oder Zeichen behalten — nicht beides. Leer: keine Einschränkung. Bei „kein
+      Subsetting“ in der Schrift: Bestätigung; fsType unverändert.
+    variableNoteLong: >-
+      Ausgeschaltet: Variable Font bleibt variabel — nur Formatwechsel, keine statischen Schnitte. An: Auswahlfenster
+      beim Drop.
+    vfLeadNamed: "Variable Font 'Inter-Variable.ttf' — welche statischen Schnitte sollen erzeugt werden?"
+    vfNamedInstances: Benannte Instanzen
+    vfCancel: Abbrechen
+    vfPreviewCaption: 'Vorschau: Thin'
+    vfPreviewAxis: wght=100
+    jobExpandedFiles:
+      - 03-cutive-mono.woff2
+      - 03-cutive-mono.woff
+      - cutive-mono.css
+    jobsDone:
+      - name: 03-cutive-mono.ttc
+        meta: 'fsType: Installierbar · FS-Typ 0x0008'
+        result: 5 Dateien
+        expanded: true
+      - name: 02-cutive-mono.otf
+        meta: 'fsType: Installierbar · FS-Typ 0x0008'
+        result: 4 Dateien
+      - name: 01-cutive-mono.ttf
+        meta: 'fsType: Nur drucken · FS-Typ 0x0002'
+        result: 4 Dateien
